@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modern D&D Character Sheet</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             background: linear-gradient(145deg, #1a1e2b 0%, #2a2f3f 100%);
@@ -34,7 +30,6 @@
             color: #eef2f8;
         }
 
-        /* header / character identity */
         .identity {
             display: flex;
             flex-wrap: wrap;
@@ -59,9 +54,7 @@
             text-shadow: 0 0 15px rgba(130, 170, 255, 0.4);
         }
 
-        .char-name:hover {
-            filter: brightness(1.2);
-        }
+        .char-name:hover { filter: brightness(1.2); }
 
         .char-class {
             font-size: 1.5rem;
@@ -75,18 +68,14 @@
             transition: 0.2s;
         }
 
-        .char-class:hover {
-            background: rgba(255, 255, 255, 0.12);
-        }
+        .char-class:hover { background: rgba(255, 255, 255, 0.12); }
 
-        /* main grid */
         .grid-main {
             display: grid;
             grid-template-columns: 1.1fr 1.8fr 1.1fr;
             gap: 1.8rem;
         }
 
-        /* cards / sections */
         .card {
             background: rgba(30, 36, 50, 0.7);
             backdrop-filter: blur(8px);
@@ -123,7 +112,6 @@
             text-transform: none;
         }
 
-        /* stat blocks */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -157,10 +145,7 @@
             display: block;
         }
 
-        .stat-value:hover {
-            color: #aac3ff;
-            text-shadow: 0 0 12px #6f8fff;
-        }
+        .stat-value:hover { color: #aac3ff; text-shadow: 0 0 12px #6f8fff; }
 
         .stat-mod {
             font-size: 0.8rem;
@@ -173,12 +158,7 @@
             cursor: pointer;
         }
 
-        /* HP / combat */
-        .hp-area {
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
-        }
+        .hp-area { display: flex; flex-direction: column; gap: 0.7rem; }
 
         .hp-bar-bg {
             background: rgba(0, 0, 0, 0.5);
@@ -205,18 +185,9 @@
             color: #ccd9f0;
         }
 
-        .hp-numbers span:first-child {
-            color: #ff9f9f;
-            font-weight: 600;
-            cursor: pointer;
-        }
+        .hp-numbers span:first-child { color: #ff9f9f; font-weight: 600; cursor: pointer; }
+        .hp-numbers span:last-child { color: #b3c7ff; cursor: pointer; }
 
-        .hp-numbers span:last-child {
-            color: #b3c7ff;
-            cursor: pointer;
-        }
-
-        /* skills */
         .skills-list {
             display: flex;
             flex-direction: column;
@@ -226,14 +197,8 @@
             padding-right: 4px;
         }
 
-        .skills-list::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .skills-list::-webkit-scrollbar-thumb {
-            background: #4c5b7a;
-            border-radius: 10px;
-        }
+        .skills-list::-webkit-scrollbar { width: 4px; }
+        .skills-list::-webkit-scrollbar-thumb { background: #4c5b7a; border-radius: 10px; }
 
         .skill-row {
             display: flex;
@@ -247,16 +212,9 @@
             transition: 0.1s;
         }
 
-        .skill-row:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.1);
-        }
+        .skill-row:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
 
-        .skill-name {
-            font-weight: 500;
-            color: #cfdcf0;
-            cursor: pointer;
-        }
+        .skill-name { font-weight: 500; color: #cfdcf0; cursor: pointer; }
 
         .skill-bonus {
             font-weight: 600;
@@ -268,12 +226,7 @@
             cursor: pointer;
         }
 
-        /* abilities / other */
-        .ability-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
+        .ability-list { display: flex; flex-direction: column; gap: 0.6rem; }
 
         .ability-item {
             display: flex;
@@ -284,100 +237,80 @@
             padding: 0.7rem 1rem;
         }
 
-        .ability-name {
-            font-weight: 500;
-            color: #b7c8ea;
-        }
+        .ability-name { font-weight: 500; color: #b7c8ea; }
+        .ability-desc { font-size: 0.8rem; color: #96a8cc; cursor: pointer; }
 
-        .ability-desc {
-            font-size: 0.8rem;
-            color: #96a8cc;
-            cursor: pointer;
-        }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
 
-        .editable-hint {
-            font-size: 0.6rem;
-            color: #6c7b9b;
-            margin-left: 0.5rem;
-            opacity: 0.6;
-        }
-
-        /* utility */
-        .flex-between {
+        .toolbar {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .reset-btn {
+        .btn {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.15);
             color: #b7c8ea;
-            padding: 0.4rem 1rem;
+            padding: 0.5rem 1.1rem;
             border-radius: 40px;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             font-weight: 500;
             cursor: pointer;
             transition: 0.2s;
-            letter-spacing: 0.5px;
-            margin-top: 1rem;
-            display: inline-block;
+            letter-spacing: 0.3px;
         }
 
-        .reset-btn:hover {
+        .btn:hover {
             background: rgba(255, 255, 255, 0.18);
             color: white;
             border-color: rgba(200, 220, 255, 0.5);
         }
 
-        /* responsive */
+        .btn.danger { border-color: rgba(255, 120, 120, 0.3); color: #ffb0b0; }
+        .btn.danger:hover { background: rgba(255, 80, 80, 0.15); border-color: rgba(255, 120, 120, 0.6); }
+
+        .btn.primary { border-color: rgba(130, 170, 255, 0.4); color: #b9c8ff; }
+        .btn.primary:hover { background: rgba(130, 170, 255, 0.15); }
+
+        .save-indicator {
+            font-size: 0.75rem;
+            color: #6c7b9b;
+            align-self: center;
+            margin-left: auto;
+        }
+
+        .save-indicator.saved { color: #7fdf7f; }
+
         @media (max-width: 1000px) {
-            .grid-main {
-                grid-template-columns: 1fr;
-                gap: 1.2rem;
-            }
-            .identity {
-                flex-direction: column;
-                align-items: start;
-                gap: 0.8rem;
-            }
-            .char-name {
-                font-size: 2.4rem;
-            }
+            .grid-main { grid-template-columns: 1fr; gap: 1.2rem; }
+            .identity { flex-direction: column; align-items: start; gap: 0.8rem; }
+            .char-name { font-size: 2.4rem; }
         }
 
         @media (max-width: 600px) {
-            .sheet {
-                padding: 1.5rem 1.2rem;
-            }
-            .stats-grid {
-                gap: 0.5rem;
-            }
-            .stat-value {
-                font-size: 1.4rem;
-            }
+            .sheet { padding: 1.5rem 1.2rem; }
+            .stats-grid { gap: 0.5rem; }
+            .stat-value { font-size: 1.4rem; }
         }
     </style>
 </head>
 <body>
     <div class="sheet" id="sheet">
-        <!-- header / identity -->
         <div class="identity">
             <div class="char-name" id="charName" title="Click to edit name">Character</div>
             <div class="char-class" id="charClass" title="Click to edit class">Adventurer</div>
         </div>
 
-        <!-- main 3-column layout -->
         <div class="grid-main">
-            <!-- LEFT COLUMN: stats + HP -->
             <div>
                 <div class="card">
                     <div class="card-title">Ability Scores <span>✎ click to edit</span></div>
-                    <div class="stats-grid" id="statsGrid">
-                        <!-- dynamically filled -->
-                    </div>
+                    <div class="stats-grid" id="statsGrid"></div>
                 </div>
-
                 <div class="card" style="margin-top: 1.2rem;">
                     <div class="card-title">Hit Points</div>
                     <div class="hp-area">
@@ -396,51 +329,47 @@
                 </div>
             </div>
 
-            <!-- MIDDLE COLUMN: skills + abilities -->
             <div>
                 <div class="card">
                     <div class="card-title">Saving Throws & Skills <span>✎ click to edit bonus</span></div>
-                    <div class="skills-list" id="skillsList">
-                        <!-- dynamically filled -->
-                    </div>
+                    <div class="skills-list" id="skillsList"></div>
                 </div>
-
                 <div class="card" style="margin-top: 1.2rem;">
                     <div class="card-title">Special Abilities</div>
-                    <div class="ability-list" id="abilitiesList">
-                        <!-- dynamically filled -->
-                    </div>
+                    <div class="ability-list" id="abilitiesList"></div>
                 </div>
             </div>
 
-            <!-- RIGHT COLUMN: combat & extras -->
             <div>
                 <div class="card">
                     <div class="card-title">Combat</div>
-                    <div class="ability-list" id="combatList">
-                        <!-- dynamically filled -->
-                    </div>
+                    <div class="ability-list" id="combatList"></div>
                 </div>
                 <div class="card" style="margin-top: 1.2rem;">
                     <div class="card-title">Other</div>
-                    <div class="ability-list" id="otherList">
-                        <!-- dynamically filled -->
-                    </div>
+                    <div class="ability-list" id="otherList"></div>
                 </div>
-                <button class="reset-btn" id="resetAllBtn">↺ Reset to default</button>
             </div>
+        </div>
+
+        <div class="toolbar">
+            <button class="btn primary" id="exportBtn">⬇ Export JSON</button>
+            <button class="btn primary" id="importBtn">⬆ Import JSON</button>
+            <input type="file" id="importFile" accept="application/json" style="display:none;">
+            <button class="btn danger" id="clearSavedBtn">🗑 Clear Saved Data</button>
+            <button class="btn danger" id="resetAllBtn">↺ Reset to Default</button>
+            <span class="save-indicator" id="saveIndicator"></span>
         </div>
     </div>
 
     <script>
         (function() {
-            // ---------- DEFAULT DATA (also fallback if json fails) ----------
+            const STORAGE_KEY = 'dnd-character-sheet-v1';
+
             const DEFAULT_DATA = {
                 name: "Aric Stormwind",
                 class: "Paladin / Warlock",
-                stats: {
-                    str: 18, dex: 12, con: 16, int: 10, wis: 14, cha: 20
-                },
+                stats: { str: 18, dex: 12, con: 16, int: 10, wis: 14, cha: 20 },
                 hp: { current: 68, max: 84 },
                 skills: [
                     { name: "Athletics", bonus: 8, stat: "str" },
@@ -480,10 +409,8 @@
                 ]
             };
 
-            // ---------- GLOBAL STATE (mutable) ----------
             let characterData = JSON.parse(JSON.stringify(DEFAULT_DATA));
 
-            // ---------- DOM references ----------
             const charNameEl = document.getElementById('charName');
             const charClassEl = document.getElementById('charClass');
             const statsGrid = document.getElementById('statsGrid');
@@ -496,13 +423,52 @@
             const otherList = document.getElementById('otherList');
             const resetAllBtn = document.getElementById('resetAllBtn');
             const resetHpBtn = document.getElementById('resetHpBtn');
+            const clearSavedBtn = document.getElementById('clearSavedBtn');
+            const exportBtn = document.getElementById('exportBtn');
+            const importBtn = document.getElementById('importBtn');
+            const importFile = document.getElementById('importFile');
+            const saveIndicator = document.getElementById('saveIndicator');
 
-            // ---------- helper: ability modifier ----------
-            function getModifier(score) {
-                return Math.floor((score - 10) / 2);
+            // ---------- persistence ----------
+            function saveToLocalStorage() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(characterData));
+                    showSaved();
+                } catch (e) {
+                    console.warn('Could not save to localStorage', e);
+                }
             }
 
-            // ---------- render all ----------
+            function loadFromLocalStorage() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return null;
+                    return JSON.parse(raw);
+                } catch (e) {
+                    console.warn('Could not read localStorage', e);
+                    return null;
+                }
+            }
+
+            function clearLocalStorage() {
+                try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            }
+
+            let savedTimer = null;
+            function showSaved() {
+                saveIndicator.textContent = '✓ Saved locally';
+                saveIndicator.classList.add('saved');
+                if (savedTimer) clearTimeout(savedTimer);
+                savedTimer = setTimeout(() => {
+                    saveIndicator.textContent = '';
+                    saveIndicator.classList.remove('saved');
+                }, 2000);
+            }
+
+            // ---------- modifiers ----------
+            function getModifier(score) { return Math.floor((score - 10) / 2); }
+
+            // ---------- renderers ----------
             function renderSheet() {
                 renderIdentity();
                 renderStats();
@@ -521,9 +487,7 @@
             function renderStats() {
                 const stats = characterData.stats;
                 const statKeys = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
-                const statLabels = {
-                    str: 'STR', dex: 'DEX', con: 'CON', int: 'INT', wis: 'WIS', cha: 'CHA'
-                };
+                const statLabels = { str: 'STR', dex: 'DEX', con: 'CON', int: 'INT', wis: 'WIS', cha: 'CHA' };
                 let html = '';
                 for (let key of statKeys) {
                     const val = stats[key];
@@ -534,50 +498,41 @@
                             <div class="stat-label">${statLabels[key]}</div>
                             <span class="stat-value" data-stat="${key}" title="Click to edit">${val}</span>
                             <span class="stat-mod" data-statmod="${key}" title="Click to edit modifier">${modStr}</span>
-                        </div>
-                    `;
+                        </div>`;
                 }
                 statsGrid.innerHTML = html;
 
-                // Attach listeners for editing stats
                 document.querySelectorAll('.stat-value').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const statKey = el.dataset.stat;
-                        const current = characterData.stats[statKey];
-                        const newVal = prompt(`Enter new ${statKey.toUpperCase()} score (1-30):`, current);
+                        const newVal = prompt(`Enter new ${statKey.toUpperCase()} score (1-30):`, characterData.stats[statKey]);
                         if (newVal === null) return;
                         const parsed = parseInt(newVal, 10);
                         if (!isNaN(parsed) && parsed >= 1 && parsed <= 30) {
                             characterData.stats[statKey] = parsed;
-                            renderStats();   // re-render stats (also updates mod)
-                            renderSkills();  // skills may depend on stats? but we keep separate bonuses editable anyway
-                            renderHP();      // not needed, but harmless
+                            renderStats();
+                            saveToLocalStorage();
                         } else {
                             alert('Please enter a valid number between 1 and 30.');
                         }
                     });
                 });
 
-                // Also allow editing modifiers directly (though usually derived) – we keep them editable too
                 document.querySelectorAll('.stat-mod').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const statKey = el.dataset.statmod;
-                        const currentScore = characterData.stats[statKey];
-                        const currentMod = getModifier(currentScore);
+                        const currentMod = getModifier(characterData.stats[statKey]);
                         const newMod = prompt(`Enter new modifier for ${statKey.toUpperCase()} (current ${currentMod}):`, currentMod);
                         if (newMod === null) return;
                         const parsedMod = parseInt(newMod, 10);
                         if (!isNaN(parsedMod)) {
-                            // reverse engineer score from modifier: score = 10 + 2*mod (if we want to keep it simple)
-                            // but we can just set score directly to 10 + 2*parsedMod (clamped)
                             let newScore = 10 + 2 * parsedMod;
-                            if (newScore < 1) newScore = 1;
-                            if (newScore > 30) newScore = 30;
+                            newScore = Math.max(1, Math.min(30, newScore));
                             characterData.stats[statKey] = newScore;
                             renderStats();
-                            renderSkills();
+                            saveToLocalStorage();
                         } else {
                             alert('Please enter a valid number.');
                         }
@@ -592,7 +547,6 @@
                 const pct = max > 0 ? Math.min(100, Math.max(0, (current / max) * 100)) : 0;
                 hpFill.style.width = pct + '%';
 
-                // click on current hp to edit
                 hpCurrentEl.onclick = () => {
                     const newCurrent = prompt('Enter current hit points:', characterData.hp.current);
                     if (newCurrent === null) return;
@@ -600,12 +554,12 @@
                     if (!isNaN(parsed) && parsed >= 0 && parsed <= characterData.hp.max) {
                         characterData.hp.current = parsed;
                         renderHP();
+                        saveToLocalStorage();
                     } else {
                         alert(`HP must be between 0 and ${characterData.hp.max}.`);
                     }
                 };
 
-                // click on max hp to edit
                 hpMaxEl.onclick = () => {
                     const newMax = prompt('Enter maximum hit points:', characterData.hp.max);
                     if (newMax === null) return;
@@ -614,6 +568,7 @@
                         characterData.hp.max = parsed;
                         if (characterData.hp.current > parsed) characterData.hp.current = parsed;
                         renderHP();
+                        saveToLocalStorage();
                     } else {
                         alert('Max HP must be a positive number.');
                     }
@@ -627,37 +582,34 @@
                         <div class="skill-row">
                             <span class="skill-name" data-skillidx="${idx}" title="Click to edit name">${skill.name}</span>
                             <span class="skill-bonus" data-skillidx="${idx}" title="Click to edit bonus">${skill.bonus >= 0 ? '+' : ''}${skill.bonus}</span>
-                        </div>
-                    `;
+                        </div>`;
                 });
                 skillsList.innerHTML = html;
 
-                // edit skill name
                 document.querySelectorAll('.skill-name').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.skillidx, 10);
-                        const current = characterData.skills[idx].name;
-                        const newName = prompt('Edit skill name:', current);
+                        const newName = prompt('Edit skill name:', characterData.skills[idx].name);
                         if (newName !== null && newName.trim() !== '') {
                             characterData.skills[idx].name = newName.trim();
                             renderSkills();
+                            saveToLocalStorage();
                         }
                     });
                 });
 
-                // edit skill bonus
                 document.querySelectorAll('.skill-bonus').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.skillidx, 10);
-                        const current = characterData.skills[idx].bonus;
-                        const newBonus = prompt('Edit skill bonus (e.g., 5 or -2):', current);
+                        const newBonus = prompt('Edit skill bonus (e.g., 5 or -2):', characterData.skills[idx].bonus);
                         if (newBonus === null) return;
                         const parsed = parseInt(newBonus, 10);
                         if (!isNaN(parsed)) {
                             characterData.skills[idx].bonus = parsed;
                             renderSkills();
+                            saveToLocalStorage();
                         } else {
                             alert('Please enter a valid number.');
                         }
@@ -672,35 +624,32 @@
                         <div class="ability-item">
                             <span class="ability-name" data-abilityidx="${idx}" title="Click to edit name">${ab.name}</span>
                             <span class="ability-desc" data-abilityidx="${idx}" title="Click to edit description">${ab.desc}</span>
-                        </div>
-                    `;
+                        </div>`;
                 });
                 abilitiesList.innerHTML = html;
 
-                // edit ability name
                 document.querySelectorAll('.ability-name').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.abilityidx, 10);
-                        const current = characterData.abilities[idx].name;
-                        const newName = prompt('Edit ability name:', current);
+                        const newName = prompt('Edit ability name:', characterData.abilities[idx].name);
                         if (newName !== null && newName.trim() !== '') {
                             characterData.abilities[idx].name = newName.trim();
                             renderAbilities();
+                            saveToLocalStorage();
                         }
                     });
                 });
 
-                // edit ability desc
                 document.querySelectorAll('.ability-desc').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.abilityidx, 10);
-                        const current = characterData.abilities[idx].desc;
-                        const newDesc = prompt('Edit ability description:', current);
+                        const newDesc = prompt('Edit ability description:', characterData.abilities[idx].desc);
                         if (newDesc !== null) {
                             characterData.abilities[idx].desc = newDesc;
                             renderAbilities();
+                            saveToLocalStorage();
                         }
                     });
                 });
@@ -713,8 +662,7 @@
                         <div class="ability-item">
                             <span class="ability-name" data-combatidx="${idx}" title="Click to edit name">${item.name}</span>
                             <span class="ability-desc" data-combatidx="${idx}" title="Click to edit description">${item.desc}</span>
-                        </div>
-                    `;
+                        </div>`;
                 });
                 combatList.innerHTML = html;
 
@@ -722,11 +670,11 @@
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.combatidx, 10);
-                        const current = characterData.combat[idx].name;
-                        const newName = prompt('Edit combat field name:', current);
+                        const newName = prompt('Edit combat field name:', characterData.combat[idx].name);
                         if (newName !== null && newName.trim() !== '') {
                             characterData.combat[idx].name = newName.trim();
                             renderCombat();
+                            saveToLocalStorage();
                         }
                     });
                 });
@@ -735,11 +683,11 @@
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.combatidx, 10);
-                        const current = characterData.combat[idx].desc;
-                        const newDesc = prompt('Edit combat description:', current);
+                        const newDesc = prompt('Edit combat description:', characterData.combat[idx].desc);
                         if (newDesc !== null) {
                             characterData.combat[idx].desc = newDesc;
                             renderCombat();
+                            saveToLocalStorage();
                         }
                     });
                 });
@@ -752,8 +700,7 @@
                         <div class="ability-item">
                             <span class="ability-name" data-otheridx="${idx}" title="Click to edit name">${item.name}</span>
                             <span class="ability-desc" data-otheridx="${idx}" title="Click to edit description">${item.desc}</span>
-                        </div>
-                    `;
+                        </div>`;
                 });
                 otherList.innerHTML = html;
 
@@ -761,11 +708,11 @@
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.otheridx, 10);
-                        const current = characterData.other[idx].name;
-                        const newName = prompt('Edit other field name:', current);
+                        const newName = prompt('Edit other field name:', characterData.other[idx].name);
                         if (newName !== null && newName.trim() !== '') {
                             characterData.other[idx].name = newName.trim();
                             renderOther();
+                            saveToLocalStorage();
                         }
                     });
                 });
@@ -774,22 +721,22 @@
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.otheridx, 10);
-                        const current = characterData.other[idx].desc;
-                        const newDesc = prompt('Edit other description:', current);
+                        const newDesc = prompt('Edit other description:', characterData.other[idx].desc);
                         if (newDesc !== null) {
                             characterData.other[idx].desc = newDesc;
                             renderOther();
+                            saveToLocalStorage();
                         }
                     });
                 });
             }
 
-            // ---------- editing name & class ----------
             charNameEl.addEventListener('click', () => {
                 const newName = prompt('Enter character name:', characterData.name);
                 if (newName !== null && newName.trim() !== '') {
                     characterData.name = newName.trim();
                     renderIdentity();
+                    saveToLocalStorage();
                 }
             });
 
@@ -798,30 +745,76 @@
                 if (newClass !== null && newClass.trim() !== '') {
                     characterData.class = newClass.trim();
                     renderIdentity();
+                    saveToLocalStorage();
                 }
             });
 
-            // ---------- reset HP ----------
             resetHpBtn.addEventListener('click', () => {
                 characterData.hp.current = characterData.hp.max;
                 renderHP();
+                saveToLocalStorage();
             });
 
-            // ---------- reset ALL to default ----------
+            // ---------- toolbar actions ----------
+            exportBtn.addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(characterData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'properties.json';
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            importBtn.addEventListener('click', () => importFile.click());
+
+            importFile.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        characterData = {
+                            name: parsed.name || DEFAULT_DATA.name,
+                            class: parsed.class || DEFAULT_DATA.class,
+                            stats: { ...DEFAULT_DATA.stats, ...(parsed.stats || {}) },
+                            hp: { ...DEFAULT_DATA.hp, ...(parsed.hp || {}) },
+                            skills: parsed.skills || DEFAULT_DATA.skills,
+                            abilities: parsed.abilities || DEFAULT_DATA.abilities,
+                            combat: parsed.combat || DEFAULT_DATA.combat,
+                            other: parsed.other || DEFAULT_DATA.other
+                        };
+                        renderSheet();
+                        saveToLocalStorage();
+                        alert('Character imported successfully.');
+                    } catch (err) {
+                        alert('Could not parse JSON file. Please check the format.');
+                    }
+                    importFile.value = '';
+                };
+                reader.readAsText(file);
+            });
+
+            clearSavedBtn.addEventListener('click', () => {
+                if (!confirm('Clear saved data and reload from properties.json?')) return;
+                clearLocalStorage();
+                loadProperties();
+            });
+
             resetAllBtn.addEventListener('click', () => {
-                if (confirm('Reset all character data to default?')) {
-                    characterData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                    renderSheet();
-                }
+                if (!confirm('Reset all character data to defaults? This will also clear saved data.')) return;
+                characterData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                clearLocalStorage();
+                renderSheet();
             });
 
-            // ---------- load from properties.json (async) ----------
+            // ---------- load from properties.json ----------
             async function loadProperties() {
                 try {
                     const response = await fetch('properties.json');
                     if (!response.ok) throw new Error('Failed to load properties.json');
                     const jsonData = await response.json();
-                    // merge with defaults to ensure structure
                     characterData = {
                         name: jsonData.name || DEFAULT_DATA.name,
                         class: jsonData.class || DEFAULT_DATA.class,
@@ -834,15 +827,35 @@
                     };
                     renderSheet();
                 } catch (error) {
-                    console.warn('Could not load properties.json, using default data.', error);
-                    // already have default data rendered, but render again to be sure
+                    console.warn('Could not load properties.json, using defaults.', error);
                     renderSheet();
                 }
             }
 
-            // ---------- INIT ----------
-            renderSheet();   // show default first
-            loadProperties(); // then try to override with json
+            // ---------- init ----------
+            const saved = loadFromLocalStorage();
+            if (saved) {
+                characterData = {
+                    name: saved.name || DEFAULT_DATA.name,
+                    class: saved.class || DEFAULT_DATA.class,
+                    stats: { ...DEFAULT_DATA.stats, ...(saved.stats || {}) },
+                    hp: { ...DEFAULT_DATA.hp, ...(saved.hp || {}) },
+                    skills: saved.skills || DEFAULT_DATA.skills,
+                    abilities: saved.abilities || DEFAULT_DATA.abilities,
+                    combat: saved.combat || DEFAULT_DATA.combat,
+                    other: saved.other || DEFAULT_DATA.other
+                };
+                renderSheet();
+                saveIndicator.textContent = '✓ Loaded from local save';
+                saveIndicator.classList.add('saved');
+                setTimeout(() => {
+                    saveIndicator.textContent = '';
+                    saveIndicator.classList.remove('saved');
+                }, 2500);
+            } else {
+                renderSheet();
+                loadProperties();
+            }
         })();
     </script>
 </body>
