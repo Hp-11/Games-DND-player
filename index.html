@@ -8,442 +8,233 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --bg-gradient-1: #1a1e2b;
-            --bg-gradient-2: #2a2f3f;
-            --sheet-bg: rgba(255, 255, 255, 0.07);
-            --sheet-border: rgba(255, 255, 255, 0.1);
-            --sheet-shadow: rgba(0, 0, 0, 0.6);
-            --card-bg: rgba(30, 36, 50, 0.7);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --card-hover-border: rgba(160, 190, 255, 0.3);
-            --text-primary: #eef2f8;
-            --text-secondary: #b0c2e0;
-            --text-muted: #8d9fc7;
-            --text-dim: #6c7b9b;
-            --accent: #b9c8ff;
-            --accent-bright: #aac3ff;
-            --accent-glow: #6f8fff;
-            --stat-bg: rgba(0, 0, 0, 0.3);
-            --stat-value: #dbe6ff;
-            --stat-mod-bg: rgba(0, 0, 0, 0.3);
-            --stat-mod-text: #a9b8dd;
-            --hp-bg: rgba(0, 0, 0, 0.5);
-            --hp-fill-1: #e34f4f;
-            --hp-fill-2: #ff8a5c;
-            --hp-current: #ff9f9f;
-            --hp-max: #b3c7ff;
-            --skill-bg: rgba(0, 0, 0, 0.2);
-            --skill-hover-bg: rgba(255, 255, 255, 0.05);
-            --skill-name: #cfdcf0;
-            --skill-bonus-bg: rgba(45, 70, 130, 0.6);
-            --skill-bonus-text: #9db6ff;
-            --ability-bg: rgba(0, 0, 0, 0.2);
-            --ability-name: #b7c8ea;
-            --ability-desc: #96a8cc;
-            --btn-bg: rgba(255, 255, 255, 0.08);
-            --btn-border: rgba(255, 255, 255, 0.15);
-            --btn-text: #b7c8ea;
-            --btn-hover-bg: rgba(255, 255, 255, 0.18);
-            --btn-hover-border: rgba(200, 220, 255, 0.5);
-            --danger-border: rgba(255, 120, 120, 0.3);
-            --danger-text: #ffb0b0;
-            --danger-hover-bg: rgba(255, 80, 80, 0.15);
-            --primary-border: rgba(130, 170, 255, 0.4);
-            --primary-text: #b9c8ff;
-            --primary-hover-bg: rgba(130, 170, 255, 0.15);
-            --saved-color: #7fdf7f;
+            --bg-gradient-1: #1a1e2b; --bg-gradient-2: #2a2f3f;
+            --sheet-bg: rgba(255, 255, 255, 0.07); --sheet-border: rgba(255, 255, 255, 0.1);
+            --sheet-shadow: rgba(0, 0, 0, 0.6); --card-bg: rgba(30, 36, 50, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08); --card-hover-border: rgba(160, 190, 255, 0.3);
+            --text-primary: #eef2f8; --text-secondary: #b0c2e0; --text-muted: #8d9fc7;
+            --text-dim: #6c7b9b; --accent: #b9c8ff; --accent-bright: #aac3ff;
+            --accent-glow: #6f8fff; --stat-bg: rgba(0, 0, 0, 0.3); --stat-value: #dbe6ff;
+            --stat-mod-bg: rgba(0, 0, 0, 0.3); --stat-mod-text: #a9b8dd;
+            --hp-bg: rgba(0, 0, 0, 0.5); --hp-fill-1: #e34f4f; --hp-fill-2: #ff8a5c;
+            --hp-current: #ff9f9f; --hp-max: #b3c7ff; --skill-bg: rgba(0, 0, 0, 0.2);
+            --skill-hover-bg: rgba(255, 255, 255, 0.05); --skill-name: #cfdcf0;
+            --skill-bonus-bg: rgba(45, 70, 130, 0.6); --skill-bonus-text: #9db6ff;
+            --ability-bg: rgba(0, 0, 0, 0.2); --ability-name: #b7c8ea; --ability-desc: #96a8cc;
+            --btn-bg: rgba(255, 255, 255, 0.08); --btn-border: rgba(255, 255, 255, 0.15);
+            --btn-text: #b7c8ea; --btn-hover-bg: rgba(255, 255, 255, 0.18);
+            --btn-hover-border: rgba(200, 220, 255, 0.5); --danger-border: rgba(255, 120, 120, 0.3);
+            --danger-text: #ffb0b0; --danger-hover-bg: rgba(255, 80, 80, 0.15);
+            --primary-border: rgba(130, 170, 255, 0.4); --primary-text: #b9c8ff;
+            --primary-hover-bg: rgba(130, 170, 255, 0.15); --saved-color: #7fdf7f;
         }
 
         body {
             background: linear-gradient(145deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
             font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            transition: background 0.4s ease;
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 1.5rem; transition: background 0.4s ease;
         }
 
         .sheet {
-            max-width: 1300px;
-            width: 100%;
-            background: var(--sheet-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--sheet-border);
-            border-radius: 2.5rem;
+            max-width: 1300px; width: 100%; background: var(--sheet-bg);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--sheet-border); border-radius: 2.5rem;
             box-shadow: 0 20px 40px var(--sheet-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.05);
-            padding: 2rem 2rem 2.5rem;
-            color: var(--text-primary);
+            padding: 2rem 2rem 2.5rem; color: var(--text-primary);
             transition: background 0.4s ease, border-color 0.4s ease;
         }
 
-        /* ---------- CLASS SELECTOR ---------- */
         .class-selector-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.6rem;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1.2rem;
+            display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;
+            margin-bottom: 1.5rem; padding-bottom: 1.2rem;
             border-bottom: 1px solid var(--sheet-border);
         }
-
         .class-selector-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 600;
-            color: var(--text-muted);
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px;
+            font-weight: 600; color: var(--text-muted);
         }
-
         .class-pill {
-            background: var(--btn-bg);
-            border: 1px solid var(--btn-border);
-            color: var(--btn-text);
-            padding: 0.45rem 1rem;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
+            background: var(--btn-bg); border: 1px solid var(--btn-border);
+            color: var(--btn-text); padding: 0.45rem 1rem; border-radius: 40px;
+            font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: 0.2s;
+            display: flex; align-items: center; gap: 0.4rem;
         }
-
-        .class-pill:hover {
-            background: var(--btn-hover-bg);
-            border-color: var(--btn-hover-border);
-            color: var(--text-primary);
-        }
-
+        .class-pill:hover { background: var(--btn-hover-bg); border-color: var(--btn-hover-border); color: var(--text-primary); }
         .class-pill.active {
-            background: var(--primary-hover-bg);
-            border-color: var(--accent-bright);
-            color: var(--accent-bright);
-            box-shadow: 0 0 12px rgba(111, 143, 255, 0.25);
+            background: var(--primary-hover-bg); border-color: var(--accent-bright);
+            color: var(--accent-bright); box-shadow: 0 0 12px rgba(111, 143, 255, 0.25);
         }
-
         .class-pill .emoji { font-size: 1rem; }
 
         .identity {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid var(--sheet-border);
-            padding-bottom: 1.5rem;
-            gap: 1rem;
+            display: flex; flex-wrap: wrap; align-items: center;
+            justify-content: space-between; margin-bottom: 2rem;
+            border-bottom: 1px solid var(--sheet-border); padding-bottom: 1.5rem; gap: 1rem;
         }
-
         .char-name {
-            font-size: 3rem;
-            font-weight: 600;
-            letter-spacing: -0.5px;
+            font-size: 3rem; font-weight: 600; letter-spacing: -0.5px;
             background: linear-gradient(135deg, var(--text-primary), var(--accent));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            line-height: 1.2;
-            cursor: pointer;
-            transition: 0.2s;
-            text-shadow: 0 0 15px rgba(130, 170, 255, 0.4);
-            word-break: break-word;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            line-height: 1.2; cursor: pointer; transition: 0.2s;
+            text-shadow: 0 0 15px rgba(130, 170, 255, 0.4); word-break: break-word;
         }
-
         .char-name:hover { filter: brightness(1.2); }
-
         .char-class {
-            font-size: 1.5rem;
-            font-weight: 400;
-            color: var(--text-secondary);
-            background: rgba(255, 255, 255, 0.05);
-            padding: 0.4rem 1.2rem;
-            border-radius: 60px;
-            border: 1px solid var(--btn-border);
-            cursor: pointer;
-            transition: 0.2s;
+            font-size: 1.5rem; font-weight: 400; color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.05); padding: 0.4rem 1.2rem;
+            border-radius: 60px; border: 1px solid var(--btn-border);
+            cursor: pointer; transition: 0.2s;
         }
-
         .char-class:hover { background: var(--btn-hover-bg); }
 
-        .grid-main {
-            display: grid;
-            grid-template-columns: 1.1fr 1.8fr 1.1fr;
-            gap: 1.8rem;
-        }
+        .grid-main { display: grid; grid-template-columns: 1.1fr 1.8fr 1.1fr; gap: 1.8rem; }
 
         .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(8px);
-            border-radius: 1.5rem;
-            padding: 1.3rem 1.4rem;
+            background: var(--card-bg); backdrop-filter: blur(8px);
+            border-radius: 1.5rem; padding: 1.3rem 1.4rem;
             border: 1px solid var(--card-border);
             box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.03);
             transition: transform 0.15s ease, border-color 0.4s ease, background 0.4s ease;
         }
-
-        .card:hover {
-            transform: translateY(-2px);
-            border-color: var(--card-hover-border);
-        }
+        .card:hover { transform: translateY(-2px); border-color: var(--card-hover-border); }
 
         .card-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-            border-bottom: 1px solid var(--sheet-border);
-            padding-bottom: 0.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px;
+            font-weight: 600; color: var(--text-muted); margin-bottom: 1rem;
+            border-bottom: 1px solid var(--sheet-border); padding-bottom: 0.5rem;
+            display: flex; justify-content: space-between; align-items: center;
         }
+        .card-title span { font-size: 0.7rem; color: var(--text-dim); letter-spacing: normal; text-transform: none; }
 
-        .card-title span {
-            font-size: 0.7rem;
-            color: var(--text-dim);
-            letter-spacing: normal;
-            text-transform: none;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.8rem;
-        }
-
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
         .stat-item {
-            background: var(--stat-bg);
-            border-radius: 1rem;
-            padding: 0.7rem 0.3rem;
-            text-align: center;
-            border: 1px solid var(--card-border);
-            transition: all 0.1s;
+            background: var(--stat-bg); border-radius: 1rem; padding: 0.7rem 0.3rem;
+            text-align: center; border: 1px solid var(--card-border); transition: all 0.1s;
         }
-
-        .stat-label {
-            font-size: 0.7rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
+        .stat-label { font-size: 0.7rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .stat-value {
-            font-size: 1.9rem;
-            font-weight: 700;
-            color: var(--stat-value);
-            line-height: 1.2;
-            cursor: pointer;
-            transition: 0.1s;
-            display: block;
+            font-size: 1.9rem; font-weight: 700; color: var(--stat-value);
+            line-height: 1.2; cursor: pointer; transition: 0.1s; display: block;
         }
-
         .stat-value:hover { color: var(--accent-bright); text-shadow: 0 0 12px var(--accent-glow); }
-
         .stat-mod {
-            font-size: 0.8rem;
-            color: var(--stat-mod-text);
-            margin-top: 2px;
-            background: var(--stat-mod-bg);
-            display: inline-block;
-            padding: 0.15rem 0.6rem;
-            border-radius: 40px;
-            cursor: pointer;
+            font-size: 0.8rem; color: var(--stat-mod-text); margin-top: 2px;
+            background: var(--stat-mod-bg); display: inline-block;
+            padding: 0.15rem 0.6rem; border-radius: 40px; cursor: pointer;
         }
 
         .hp-area { display: flex; flex-direction: column; gap: 0.7rem; }
-
         .hp-bar-bg {
-            background: var(--hp-bg);
-            height: 1rem;
-            border-radius: 30px;
-            overflow: hidden;
-            border: 1px solid var(--card-border);
-            margin: 0.4rem 0;
+            background: var(--hp-bg); height: 1rem; border-radius: 30px;
+            overflow: hidden; border: 1px solid var(--card-border); margin: 0.4rem 0;
         }
-
         .hp-fill {
-            height: 100%;
-            width: 0%;
+            height: 100%; width: 0%;
             background: linear-gradient(90deg, var(--hp-fill-1), var(--hp-fill-2));
-            border-radius: 30px;
-            transition: width 0.3s ease;
+            border-radius: 30px; transition: width 0.3s ease;
         }
-
-        .hp-numbers {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-
+        .hp-numbers { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); }
         .hp-numbers span:first-child { color: var(--hp-current); font-weight: 600; cursor: pointer; }
         .hp-numbers span:last-child { color: var(--hp-max); cursor: pointer; }
 
         .skills-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            max-height: 300px;
-            overflow-y: auto;
-            padding-right: 4px;
+            display: flex; flex-direction: column; gap: 0.5rem;
+            max-height: 300px; overflow-y: auto; padding-right: 4px;
         }
-
         .skills-list::-webkit-scrollbar { width: 4px; }
         .skills-list::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 10px; }
-
         .skill-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.9rem;
-            padding: 0.45rem 0.6rem;
-            background: var(--skill-bg);
-            border-radius: 0.9rem;
-            border: 1px solid transparent;
-            transition: 0.1s;
-            gap: 0.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 0.9rem; padding: 0.45rem 0.6rem; background: var(--skill-bg);
+            border-radius: 0.9rem; border: 1px solid transparent; transition: 0.1s;
         }
-
         .skill-row:hover { background: var(--skill-hover-bg); border-color: var(--card-border); }
-
-        .skill-name { font-weight: 500; color: var(--skill-name); cursor: pointer; }
-
+        .skill-name { font-weight: 500; color: var(--skill-name); cursor: pointer; display: flex; align-items: center; gap: 0.35rem; }
+        .skill-hint-btn {
+            width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--btn-border);
+            background: var(--btn-bg); color: var(--text-muted); font-size: 0.6rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: help; flex-shrink: 0; transition: 0.15s; font-weight: 700;
+        }
+        .skill-hint-btn:hover { background: var(--primary-hover-bg); border-color: var(--accent-bright); color: var(--accent-bright); }
         .skill-bonus {
-            font-weight: 600;
-            color: var(--skill-bonus-text);
-            background: var(--skill-bonus-bg);
-            padding: 0.1rem 0.7rem;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            white-space: nowrap;
+            font-weight: 600; color: var(--skill-bonus-text); background: var(--skill-bonus-bg);
+            padding: 0.1rem 0.7rem; border-radius: 40px; font-size: 0.8rem; cursor: pointer;
         }
 
         .ability-list { display: flex; flex-direction: column; gap: 0.6rem; }
-
         .ability-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--ability-bg);
-            border-radius: 1rem;
-            padding: 0.7rem 1rem;
-            gap: 0.8rem;
-            flex-wrap: wrap;
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--ability-bg); border-radius: 1rem; padding: 0.7rem 1rem;
+            gap: 0.6rem; flex-wrap: wrap;
         }
-
-        .ability-name { font-weight: 500; color: var(--ability-name); }
+        .ability-name { font-weight: 500; color: var(--ability-name); display: flex; align-items: center; gap: 0.35rem; }
+        .ability-hint-btn {
+            width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--btn-border);
+            background: var(--btn-bg); color: var(--text-muted); font-size: 0.6rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: help; flex-shrink: 0; transition: 0.15s; font-weight: 700;
+        }
+        .ability-hint-btn:hover { background: var(--primary-hover-bg); border-color: var(--accent-bright); color: var(--accent-bright); }
         .ability-desc { font-size: 0.8rem; color: var(--ability-desc); cursor: pointer; text-align: right; }
 
         .flex-between { display: flex; justify-content: space-between; align-items: center; }
 
         .toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--sheet-border);
-            align-items: center;
+            display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem;
+            padding-top: 1.5rem; border-top: 1px solid var(--sheet-border); align-items: center;
         }
-
         .btn {
-            background: var(--btn-bg);
-            border: 1px solid var(--btn-border);
-            color: var(--btn-text);
-            padding: 0.5rem 1.1rem;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: 0.2s;
-            letter-spacing: 0.3px;
+            background: var(--btn-bg); border: 1px solid var(--btn-border);
+            color: var(--btn-text); padding: 0.5rem 1.1rem; border-radius: 40px;
+            font-size: 0.8rem; font-weight: 500; cursor: pointer;
+            transition: 0.2s; letter-spacing: 0.3px;
         }
-
-        .btn:hover {
-            background: var(--btn-hover-bg);
-            color: var(--text-primary);
-            border-color: var(--btn-hover-border);
-        }
-
+        .btn:hover { background: var(--btn-hover-bg); color: var(--text-primary); border-color: var(--btn-hover-border); }
         .btn.danger { border-color: var(--danger-border); color: var(--danger-text); }
         .btn.danger:hover { background: var(--danger-hover-bg); border-color: var(--danger-border); }
-
         .btn.primary { border-color: var(--primary-border); color: var(--primary-text); }
         .btn.primary:hover { background: var(--primary-hover-bg); }
-
-        .save-indicator {
-            font-size: 0.75rem;
-            color: var(--text-dim);
-            margin-left: auto;
-        }
-
+        .save-indicator { font-size: 0.75rem; color: var(--text-dim); margin-left: auto; }
         .save-indicator.saved { color: var(--saved-color); }
 
-        .palette-picker {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-            margin-left: 0.5rem;
-        }
-
+        .palette-picker { display: flex; gap: 0.5rem; align-items: center; margin-left: 0.5rem; }
         .palette-swatch {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            border: 2px solid var(--btn-border);
-            cursor: pointer;
-            transition: transform 0.15s, border-color 0.15s;
-            position: relative;
+            width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--btn-border);
+            cursor: pointer; transition: transform 0.15s, border-color 0.15s; position: relative;
         }
-
         .palette-swatch:hover { transform: scale(1.15); border-color: var(--text-primary); }
-
-        .palette-swatch.active {
-            border-color: var(--text-primary);
-            box-shadow: 0 0 0 2px var(--accent-glow);
-        }
-
+        .palette-swatch.active { border-color: var(--text-primary); box-shadow: 0 0 0 2px var(--accent-glow); }
         .palette-swatch.active::after {
-            content: '';
-            position: absolute;
-            inset: 3px;
-            border-radius: 50%;
+            content: ''; position: absolute; inset: 3px; border-radius: 50%;
             border: 2px solid rgba(255, 255, 255, 0.8);
         }
 
+        /* ---------- TOOLTIP ---------- */
+        #tooltip {
+            position: fixed; z-index: 9999; max-width: 280px;
+            background: rgba(15, 20, 30, 0.97); color: #eef2f8;
+            border: 1px solid var(--accent-glow); border-radius: 0.8rem;
+            padding: 0.7rem 0.9rem; font-size: 0.78rem; line-height: 1.45;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); pointer-events: none;
+            opacity: 0; transition: opacity 0.15s ease; font-weight: 400;
+        }
+        #tooltip.visible { opacity: 1; }
+        #tooltip .tt-title { font-weight: 700; color: var(--accent-bright); margin-bottom: 0.25rem; display: block; }
+        #tooltip .tt-body { color: #c9d6ec; }
+
         /* ---------- RESPONSIVE ---------- */
         @media (max-width: 1000px) {
-            .grid-main {
-                grid-template-columns: 1fr;
-                gap: 1.2rem;
-            }
-            .identity {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.8rem;
-            }
+            .grid-main { grid-template-columns: 1fr; gap: 1.2rem; }
+            .identity { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
             .char-name { font-size: 2.4rem; }
             .char-class { font-size: 1.2rem; }
             .toolbar { gap: 0.5rem; }
         }
-
         @media (max-width: 600px) {
             body { padding: 0.75rem; }
-            .sheet {
-                padding: 1.25rem 1rem 1.5rem;
-                border-radius: 1.5rem;
-            }
+            .sheet { padding: 1.25rem 1rem 1.5rem; border-radius: 1.5rem; }
             .char-name { font-size: 1.9rem; }
             .char-class { font-size: 1rem; padding: 0.3rem 0.9rem; }
             .stats-grid { gap: 0.5rem; }
@@ -465,23 +256,60 @@
             .class-pill { font-size: 0.72rem; padding: 0.35rem 0.8rem; }
             .class-pill .emoji { font-size: 0.9rem; }
             .class-selector-label { font-size: 0.65rem; width: 100%; margin-bottom: 0.2rem; }
+            #tooltip { max-width: 220px; font-size: 0.72rem; }
         }
 
-        @media (max-width: 400px) {
-            .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
-            .stat-item { padding: 0.5rem 0.1rem; }
-            .stat-value { font-size: 1.2rem; }
-            .char-name { font-size: 1.6rem; }
-            .class-pill { font-size: 0.65rem; padding: 0.3rem 0.7rem; }
+        /* ---------- PRINT / PDF ---------- */
+        @media print {
+            @page { size: A4; margin: 1.2cm; }
+            body {
+                background: #ffffff !important; padding: 0 !important;
+                display: block !important; min-height: auto !important;
+                -webkit-print-color-adjust: exact; print-color-adjust: exact;
+            }
+            .sheet {
+                background: #ffffff !important; border: none !important;
+                box-shadow: none !important; backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important; padding: 0 !important;
+                max-width: 100% !important; border-radius: 0 !important;
+                color: #1a1a1a !important;
+            }
+            .class-selector-bar, .toolbar, .palette-picker, .save-indicator,
+            .skill-hint-btn, .ability-hint-btn, #tooltip { display: none !important; }
+            .identity { border-bottom: 2px solid #333 !important; padding-bottom: 0.8rem !important; }
+            .char-name { color: #1a1a1a !important; -webkit-text-fill-color: #1a1a1a !important; text-shadow: none !important; background: none !important; font-size: 2rem !important; }
+            .char-class { color: #333 !important; background: #f0f0f0 !important; border: 1px solid #999 !important; font-size: 1rem !important; }
+            .grid-main { grid-template-columns: 1fr 1.6fr 1fr !important; gap: 0.8rem !important; }
+            .card {
+                background: #ffffff !important; border: 1px solid #bbb !important;
+                box-shadow: none !important; backdrop-filter: none !important;
+                padding: 0.7rem 0.8rem !important; break-inside: avoid;
+                border-radius: 0.5rem !important; transform: none !important;
+            }
+            .card-title { color: #333 !important; border-bottom: 1px solid #999 !important; font-size: 0.75rem !important; }
+            .card-title span { display: none !important; }
+            .stat-item { background: #f7f7f7 !important; border: 1px solid #ccc !important; }
+            .stat-label { color: #555 !important; }
+            .stat-value { color: #1a1a1a !important; font-size: 1.3rem !important; }
+            .stat-mod { background: #e8e8e8 !important; color: #333 !important; }
+            .hp-bar-bg { background: #e0e0e0 !important; border: 1px solid #bbb !important; }
+            .hp-numbers span { color: #333 !important; }
+            .hp-numbers span:first-child { color: #a93226 !important; }
+            .skill-row { background: #f7f7f7 !important; border: 1px solid #ddd !important; }
+            .skill-name { color: #1a1a1a !important; }
+            .skill-bonus { background: #e0e0e0 !important; color: #1a1a1a !important; }
+            .ability-item { background: #f7f7f7 !important; border: 1px solid #ddd !important; }
+            .ability-name { color: #1a1a1a !important; }
+            .ability-desc { color: #444 !important; }
+            .skills-list { max-height: none !important; overflow: visible !important; }
+            .card, .stat-item, .skill-row, .ability-item { break-inside: avoid; }
         }
     </style>
 </head>
 <body>
     <div class="sheet" id="sheet">
-        <!-- CLASS SELECTOR -->
         <div class="class-selector-bar" id="classSelectorBar">
             <span class="class-selector-label">Choose Class:</span>
-            <!-- pills injected via JS -->
         </div>
 
         <div class="identity">
@@ -540,14 +368,16 @@
             <button class="btn primary" id="exportBtn">⬇ Export JSON</button>
             <button class="btn primary" id="importBtn">⬆ Import JSON</button>
             <input type="file" id="importFile" accept="application/json" style="display:none;">
+            <button class="btn primary" id="exportPdfBtn">📄 Export PDF</button>
             <button class="btn danger" id="clearSavedBtn">🗑 Clear Saved Data</button>
             <button class="btn danger" id="resetAllBtn">↺ Reset to Default</button>
-
             <div class="palette-picker" id="palettePicker" title="Change color palette"></div>
-
             <span class="save-indicator" id="saveIndicator"></span>
         </div>
     </div>
+
+    <!-- Tooltip element -->
+    <div id="tooltip"></div>
 
     <script>
         (function() {
@@ -556,365 +386,316 @@
 
             // ---------- THEMES ----------
             const THEMES = {
-                midnight: {
-                    label: 'Midnight Blue',
-                    swatch: 'linear-gradient(135deg, #1a1e2b, #6f8fff)',
-                    vars: {
-                        '--bg-gradient-1': '#1a1e2b', '--bg-gradient-2': '#2a2f3f',
-                        '--sheet-bg': 'rgba(255, 255, 255, 0.07)', '--sheet-border': 'rgba(255, 255, 255, 0.1)',
-                        '--sheet-shadow': 'rgba(0, 0, 0, 0.6)', '--card-bg': 'rgba(30, 36, 50, 0.7)',
-                        '--card-border': 'rgba(255, 255, 255, 0.08)', '--card-hover-border': 'rgba(160, 190, 255, 0.3)',
-                        '--text-primary': '#eef2f8', '--text-secondary': '#b0c2e0', '--text-muted': '#8d9fc7',
-                        '--text-dim': '#6c7b9b', '--accent': '#b9c8ff', '--accent-bright': '#aac3ff',
-                        '--accent-glow': '#6f8fff', '--stat-bg': 'rgba(0, 0, 0, 0.3)', '--stat-value': '#dbe6ff',
-                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.3)', '--stat-mod-text': '#a9b8dd',
-                        '--hp-bg': 'rgba(0, 0, 0, 0.5)', '--hp-fill-1': '#e34f4f', '--hp-fill-2': '#ff8a5c',
-                        '--hp-current': '#ff9f9f', '--hp-max': '#b3c7ff', '--skill-bg': 'rgba(0, 0, 0, 0.2)',
-                        '--skill-hover-bg': 'rgba(255, 255, 255, 0.05)', '--skill-name': '#cfdcf0',
-                        '--skill-bonus-bg': 'rgba(45, 70, 130, 0.6)', '--skill-bonus-text': '#9db6ff',
-                        '--ability-bg': 'rgba(0, 0, 0, 0.2)', '--ability-name': '#b7c8ea', '--ability-desc': '#96a8cc',
-                        '--btn-bg': 'rgba(255, 255, 255, 0.08)', '--btn-border': 'rgba(255, 255, 255, 0.15)',
-                        '--btn-text': '#b7c8ea', '--btn-hover-bg': 'rgba(255, 255, 255, 0.18)',
-                        '--btn-hover-border': 'rgba(200, 220, 255, 0.5)', '--danger-border': 'rgba(255, 120, 120, 0.3)',
-                        '--danger-text': '#ffb0b0', '--danger-hover-bg': 'rgba(255, 80, 80, 0.15)',
-                        '--primary-border': 'rgba(130, 170, 255, 0.4)', '--primary-text': '#b9c8ff',
-                        '--primary-hover-bg': 'rgba(130, 170, 255, 0.15)', '--saved-color': '#7fdf7f'
-                    }
-                },
-                ember: {
-                    label: 'Ember Forge',
-                    swatch: 'linear-gradient(135deg, #2b1510, #ff6b35)',
-                    vars: {
-                        '--bg-gradient-1': '#1e0f0a', '--bg-gradient-2': '#3a1c12',
-                        '--sheet-bg': 'rgba(255, 200, 150, 0.06)', '--sheet-border': 'rgba(255, 180, 120, 0.15)',
-                        '--sheet-shadow': 'rgba(0, 0, 0, 0.7)', '--card-bg': 'rgba(45, 25, 18, 0.75)',
-                        '--card-border': 'rgba(255, 160, 100, 0.1)', '--card-hover-border': 'rgba(255, 140, 70, 0.4)',
-                        '--text-primary': '#fff1e6', '--text-secondary': '#ffc9a8', '--text-muted': '#e0956b',
-                        '--text-dim': '#a86a48', '--accent': '#ffb27d', '--accent-bright': '#ffc49e',
-                        '--accent-glow': '#ff6b35', '--stat-bg': 'rgba(0, 0, 0, 0.35)', '--stat-value': '#ffd9bf',
-                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.35)', '--stat-mod-text': '#e8a87c',
-                        '--hp-bg': 'rgba(0, 0, 0, 0.55)', '--hp-fill-1': '#ff4d3d', '--hp-fill-2': '#ffb347',
-                        '--hp-current': '#ff8a6b', '--hp-max': '#ffc9a8', '--skill-bg': 'rgba(0, 0, 0, 0.25)',
-                        '--skill-hover-bg': 'rgba(255, 200, 150, 0.08)', '--skill-name': '#ffe0cc',
-                        '--skill-bonus-bg': 'rgba(180, 70, 20, 0.55)', '--skill-bonus-text': '#ffb27d',
-                        '--ability-bg': 'rgba(0, 0, 0, 0.25)', '--ability-name': '#ffc9a8', '--ability-desc': '#d9a07a',
-                        '--btn-bg': 'rgba(255, 200, 150, 0.08)', '--btn-border': 'rgba(255, 180, 120, 0.2)',
-                        '--btn-text': '#ffc9a8', '--btn-hover-bg': 'rgba(255, 200, 150, 0.18)',
-                        '--btn-hover-border': 'rgba(255, 160, 100, 0.5)', '--danger-border': 'rgba(255, 90, 70, 0.4)',
-                        '--danger-text': '#ff9a8a', '--danger-hover-bg': 'rgba(255, 80, 60, 0.18)',
-                        '--primary-border': 'rgba(255, 160, 100, 0.5)', '--primary-text': '#ffb27d',
-                        '--primary-hover-bg': 'rgba(255, 140, 70, 0.18)', '--saved-color': '#a6e3a1'
-                    }
-                },
-                forest: {
-                    label: 'Emerald Grove',
-                    swatch: 'linear-gradient(135deg, #0d1f17, #34d399)',
-                    vars: {
-                        '--bg-gradient-1': '#0a1712', '--bg-gradient-2': '#16302a',
-                        '--sheet-bg': 'rgba(200, 255, 230, 0.06)', '--sheet-border': 'rgba(160, 255, 210, 0.12)',
-                        '--sheet-shadow': 'rgba(0, 0, 0, 0.7)', '--card-bg': 'rgba(20, 45, 38, 0.75)',
-                        '--card-border': 'rgba(160, 255, 210, 0.08)', '--card-hover-border': 'rgba(80, 220, 160, 0.35)',
-                        '--text-primary': '#eafff4', '--text-secondary': '#b0e6cf', '--text-muted': '#7cc9a8',
-                        '--text-dim': '#4f8a72', '--accent': '#8ff0c4', '--accent-bright': '#a8ffd6',
-                        '--accent-glow': '#34d399', '--stat-bg': 'rgba(0, 0, 0, 0.3)', '--stat-value': '#d4ffec',
-                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.3)', '--stat-mod-text': '#9ed9bd',
-                        '--hp-bg': 'rgba(0, 0, 0, 0.5)', '--hp-fill-1': '#e34f4f', '--hp-fill-2': '#ffa65c',
-                        '--hp-current': '#ffb0a0', '--hp-max': '#a8ffd6', '--skill-bg': 'rgba(0, 0, 0, 0.2)',
-                        '--skill-hover-bg': 'rgba(160, 255, 210, 0.06)', '--skill-name': '#c9f5e0',
-                        '--skill-bonus-bg': 'rgba(30, 110, 80, 0.6)', '--skill-bonus-text': '#8ff0c4',
-                        '--ability-bg': 'rgba(0, 0, 0, 0.2)', '--ability-name': '#b0e6cf', '--ability-desc': '#88bfa5',
-                        '--btn-bg': 'rgba(200, 255, 230, 0.07)', '--btn-border': 'rgba(160, 255, 210, 0.16)',
-                        '--btn-text': '#b0e6cf', '--btn-hover-bg': 'rgba(200, 255, 230, 0.16)',
-                        '--btn-hover-border': 'rgba(140, 240, 200, 0.5)', '--danger-border': 'rgba(255, 120, 120, 0.35)',
-                        '--danger-text': '#ffb0b0', '--danger-hover-bg': 'rgba(255, 80, 80, 0.15)',
-                        '--primary-border': 'rgba(100, 230, 180, 0.45)', '--primary-text': '#8ff0c4',
-                        '--primary-hover-bg': 'rgba(80, 220, 160, 0.16)', '--saved-color': '#a6e3a1'
-                    }
-                },
-                royal: {
-                    label: 'Royal Amethyst',
-                    swatch: 'linear-gradient(135deg, #1f0d2b, #c084fc)',
-                    vars: {
-                        '--bg-gradient-1': '#170a20', '--bg-gradient-2': '#2e1a42',
-                        '--sheet-bg': 'rgba(220, 190, 255, 0.06)', '--sheet-border': 'rgba(200, 160, 255, 0.13)',
-                        '--sheet-shadow': 'rgba(0, 0, 0, 0.7)', '--card-bg': 'rgba(38, 22, 55, 0.75)',
-                        '--card-border': 'rgba(200, 160, 255, 0.08)', '--card-hover-border': 'rgba(190, 130, 250, 0.35)',
-                        '--text-primary': '#f6ecff', '--text-secondary': '#d4b8f0', '--text-muted': '#a98fd4',
-                        '--text-dim': '#7a5fa3', '--accent': '#d0a8ff', '--accent-bright': '#e0c4ff',
-                        '--accent-glow': '#c084fc', '--stat-bg': 'rgba(0, 0, 0, 0.32)', '--stat-value': '#e8d4ff',
-                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.32)', '--stat-mod-text': '#c4a8e6',
-                        '--hp-bg': 'rgba(0, 0, 0, 0.52)', '--hp-fill-1': '#e34f8a', '--hp-fill-2': '#ff8ad0',
-                        '--hp-current': '#ff9fd0', '--hp-max': '#d4b8f0', '--skill-bg': 'rgba(0, 0, 0, 0.2)',
-                        '--skill-hover-bg': 'rgba(200, 160, 255, 0.06)', '--skill-name': '#e8d4ff',
-                        '--skill-bonus-bg': 'rgba(90, 40, 140, 0.6)', '--skill-bonus-text': '#d0a8ff',
-                        '--ability-bg': 'rgba(0, 0, 0, 0.2)', '--ability-name': '#d4b8f0', '--ability-desc': '#b59ad9',
-                        '--btn-bg': 'rgba(220, 190, 255, 0.07)', '--btn-border': 'rgba(200, 160, 255, 0.17)',
-                        '--btn-text': '#d4b8f0', '--btn-hover-bg': 'rgba(220, 190, 255, 0.16)',
-                        '--btn-hover-border': 'rgba(200, 150, 255, 0.5)', '--danger-border': 'rgba(255, 100, 140, 0.35)',
-                        '--danger-text': '#ffb0c4', '--danger-hover-bg': 'rgba(255, 80, 120, 0.15)',
-                        '--primary-border': 'rgba(190, 130, 250, 0.45)', '--primary-text': '#d0a8ff',
-                        '--primary-hover-bg': 'rgba(190, 130, 250, 0.16)', '--saved-color': '#a6e3a1'
-                    }
-                },
-                parchment: {
-                    label: 'Parchment',
-                    swatch: 'linear-gradient(135deg, #e8dcc0, #8b5e3c)',
-                    vars: {
-                        '--bg-gradient-1': '#d9c9a8', '--bg-gradient-2': '#c4b08a',
-                        '--sheet-bg': 'rgba(255, 250, 235, 0.75)', '--sheet-border': 'rgba(120, 90, 60, 0.2)',
-                        '--sheet-shadow': 'rgba(60, 40, 20, 0.4)', '--card-bg': 'rgba(255, 248, 230, 0.8)',
-                        '--card-border': 'rgba(140, 100, 70, 0.15)', '--card-hover-border': 'rgba(139, 94, 60, 0.45)',
-                        '--text-primary': '#2b1d0f', '--text-secondary': '#5a3e28', '--text-muted': '#7a5a3a',
-                        '--text-dim': '#9a7a5a', '--accent': '#6b4226', '--accent-bright': '#8b5e3c',
-                        '--accent-glow': '#c0854a', '--stat-bg': 'rgba(200, 180, 150, 0.35)', '--stat-value': '#2b1d0f',
-                        '--stat-mod-bg': 'rgba(200, 180, 150, 0.4)', '--stat-mod-text': '#5a3e28',
-                        '--hp-bg': 'rgba(200, 180, 150, 0.5)', '--hp-fill-1': '#c0392b', '--hp-fill-2': '#e67e22',
-                        '--hp-current': '#a93226', '--hp-max': '#6b4226', '--skill-bg': 'rgba(200, 180, 150, 0.25)',
-                        '--skill-hover-bg': 'rgba(200, 180, 150, 0.45)', '--skill-name': '#3a2a1a',
-                        '--skill-bonus-bg': 'rgba(139, 94, 60, 0.25)', '--skill-bonus-text': '#5a3e28',
-                        '--ability-bg': 'rgba(200, 180, 150, 0.25)', '--ability-name': '#3a2a1a', '--ability-desc': '#5a3e28',
-                        '--btn-bg': 'rgba(200, 180, 150, 0.35)', '--btn-border': 'rgba(120, 90, 60, 0.3)',
-                        '--btn-text': '#4a3020', '--btn-hover-bg': 'rgba(200, 180, 150, 0.55)',
-                        '--btn-hover-border': 'rgba(120, 90, 60, 0.55)', '--danger-border': 'rgba(180, 60, 40, 0.4)',
-                        '--danger-text': '#a93226', '--danger-hover-bg': 'rgba(180, 60, 40, 0.15)',
-                        '--primary-border': 'rgba(139, 94, 60, 0.5)', '--primary-text': '#6b4226',
-                        '--primary-hover-bg': 'rgba(139, 94, 60, 0.18)', '--saved-color': '#2e7d32'
-                    }
-                }
+                midnight: { label: 'Midnight Blue', swatch: 'linear-gradient(135deg, #1a1e2b, #6f8fff)', vars: {
+                    '--bg-gradient-1': '#1a1e2b', '--bg-gradient-2': '#2a2f3f', '--sheet-bg': 'rgba(255, 255, 255, 0.07)',
+                    '--sheet-border': 'rgba(255, 255, 255, 0.1)', '--sheet-shadow': 'rgba(0, 0, 0, 0.6)',
+                    '--card-bg': 'rgba(30, 36, 50, 0.7)', '--card-border': 'rgba(255, 255, 255, 0.08)',
+                    '--card-hover-border': 'rgba(160, 190, 255, 0.3)', '--text-primary': '#eef2f8',
+                    '--text-secondary': '#b0c2e0', '--text-muted': '#8d9fc7', '--text-dim': '#6c7b9b',
+                    '--accent': '#b9c8ff', '--accent-bright': '#aac3ff', '--accent-glow': '#6f8fff',
+                    '--stat-bg': 'rgba(0, 0, 0, 0.3)', '--stat-value': '#dbe6ff', '--stat-mod-bg': 'rgba(0, 0, 0, 0.3)',
+                    '--stat-mod-text': '#a9b8dd', '--hp-bg': 'rgba(0, 0, 0, 0.5)', '--hp-fill-1': '#e34f4f',
+                    '--hp-fill-2': '#ff8a5c', '--hp-current': '#ff9f9f', '--hp-max': '#b3c7ff',
+                    '--skill-bg': 'rgba(0, 0, 0, 0.2)', '--skill-hover-bg': 'rgba(255, 255, 255, 0.05)',
+                    '--skill-name': '#cfdcf0', '--skill-bonus-bg': 'rgba(45, 70, 130, 0.6)',
+                    '--skill-bonus-text': '#9db6ff', '--ability-bg': 'rgba(0, 0, 0, 0.2)',
+                    '--ability-name': '#b7c8ea', '--ability-desc': '#96a8cc', '--btn-bg': 'rgba(255, 255, 255, 0.08)',
+                    '--btn-border': 'rgba(255, 255, 255, 0.15)', '--btn-text': '#b7c8ea',
+                    '--btn-hover-bg': 'rgba(255, 255, 255, 0.18)', '--btn-hover-border': 'rgba(200, 220, 255, 0.5)',
+                    '--danger-border': 'rgba(255, 120, 120, 0.3)', '--danger-text': '#ffb0b0',
+                    '--danger-hover-bg': 'rgba(255, 80, 80, 0.15)', '--primary-border': 'rgba(130, 170, 255, 0.4)',
+                    '--primary-text': '#b9c8ff', '--primary-hover-bg': 'rgba(130, 170, 255, 0.15)', '--saved-color': '#7fdf7f'
+                }},
+                ember: { label: 'Ember Forge', swatch: 'linear-gradient(135deg, #2b1510, #ff6b35)', vars: {
+                    '--bg-gradient-1': '#1e0f0a', '--bg-gradient-2': '#3a1c12', '--sheet-bg': 'rgba(255, 200, 150, 0.06)',
+                    '--sheet-border': 'rgba(255, 180, 120, 0.15)', '--sheet-shadow': 'rgba(0, 0, 0, 0.7)',
+                    '--card-bg': 'rgba(45, 25, 18, 0.75)', '--card-border': 'rgba(255, 160, 100, 0.1)',
+                    '--card-hover-border': 'rgba(255, 140, 70, 0.4)', '--text-primary': '#fff1e6',
+                    '--text-secondary': '#ffc9a8', '--text-muted': '#e0956b', '--text-dim': '#a86a48',
+                    '--accent': '#ffb27d', '--accent-bright': '#ffc49e', '--accent-glow': '#ff6b35',
+                    '--stat-bg': 'rgba(0, 0, 0, 0.35)', '--stat-value': '#ffd9bf', '--stat-mod-bg': 'rgba(0, 0, 0, 0.35)',
+                    '--stat-mod-text': '#e8a87c', '--hp-bg': 'rgba(0, 0, 0, 0.55)', '--hp-fill-1': '#ff4d3d',
+                    '--hp-fill-2': '#ffb347', '--hp-current': '#ff8a6b', '--hp-max': '#ffc9a8',
+                    '--skill-bg': 'rgba(0, 0, 0, 0.25)', '--skill-hover-bg': 'rgba(255, 200, 150, 0.08)',
+                    '--skill-name': '#ffe0cc', '--skill-bonus-bg': 'rgba(180, 70, 20, 0.55)',
+                    '--skill-bonus-text': '#ffb27d', '--ability-bg': 'rgba(0, 0, 0, 0.25)',
+                    '--ability-name': '#ffc9a8', '--ability-desc': '#d9a07a', '--btn-bg': 'rgba(255, 200, 150, 0.08)',
+                    '--btn-border': 'rgba(255, 180, 120, 0.2)', '--btn-text': '#ffc9a8',
+                    '--btn-hover-bg': 'rgba(255, 200, 150, 0.18)', '--btn-hover-border': 'rgba(255, 160, 100, 0.5)',
+                    '--danger-border': 'rgba(255, 90, 70, 0.4)', '--danger-text': '#ff9a8a',
+                    '--danger-hover-bg': 'rgba(255, 80, 60, 0.18)', '--primary-border': 'rgba(255, 160, 100, 0.5)',
+                    '--primary-text': '#ffb27d', '--primary-hover-bg': 'rgba(255, 140, 70, 0.18)', '--saved-color': '#a6e3a1'
+                }},
+                forest: { label: 'Emerald Grove', swatch: 'linear-gradient(135deg, #0d1f17, #34d399)', vars: {
+                    '--bg-gradient-1': '#0a1712', '--bg-gradient-2': '#16302a', '--sheet-bg': 'rgba(200, 255, 230, 0.06)',
+                    '--sheet-border': 'rgba(160, 255, 210, 0.12)', '--sheet-shadow': 'rgba(0, 0, 0, 0.7)',
+                    '--card-bg': 'rgba(20, 45, 38, 0.75)', '--card-border': 'rgba(160, 255, 210, 0.08)',
+                    '--card-hover-border': 'rgba(80, 220, 160, 0.35)', '--text-primary': '#eafff4',
+                    '--text-secondary': '#b0e6cf', '--text-muted': '#7cc9a8', '--text-dim': '#4f8a72',
+                    '--accent': '#8ff0c4', '--accent-bright': '#a8ffd6', '--accent-glow': '#34d399',
+                    '--stat-bg': 'rgba(0, 0, 0, 0.3)', '--stat-value': '#d4ffec', '--stat-mod-bg': 'rgba(0, 0, 0, 0.3)',
+                    '--stat-mod-text': '#9ed9bd', '--hp-bg': 'rgba(0, 0, 0, 0.5)', '--hp-fill-1': '#e34f4f',
+                    '--hp-fill-2': '#ffa65c', '--hp-current': '#ffb0a0', '--hp-max': '#a8ffd6',
+                    '--skill-bg': 'rgba(0, 0, 0, 0.2)', '--skill-hover-bg': 'rgba(160, 255, 210, 0.06)',
+                    '--skill-name': '#c9f5e0', '--skill-bonus-bg': 'rgba(30, 110, 80, 0.6)',
+                    '--skill-bonus-text': '#8ff0c4', '--ability-bg': 'rgba(0, 0, 0, 0.2)',
+                    '--ability-name': '#b0e6cf', '--ability-desc': '#88bfa5', '--btn-bg': 'rgba(200, 255, 230, 0.07)',
+                    '--btn-border': 'rgba(160, 255, 210, 0.16)', '--btn-text': '#b0e6cf',
+                    '--btn-hover-bg': 'rgba(200, 255, 230, 0.16)', '--btn-hover-border': 'rgba(140, 240, 200, 0.5)',
+                    '--danger-border': 'rgba(255, 120, 120, 0.35)', '--danger-text': '#ffb0b0',
+                    '--danger-hover-bg': 'rgba(255, 80, 80, 0.15)', '--primary-border': 'rgba(100, 230, 180, 0.45)',
+                    '--primary-text': '#8ff0c4', '--primary-hover-bg': 'rgba(80, 220, 160, 0.16)', '--saved-color': '#a6e3a1'
+                }},
+                royal: { label: 'Royal Amethyst', swatch: 'linear-gradient(135deg, #1f0d2b, #c084fc)', vars: {
+                    '--bg-gradient-1': '#170a20', '--bg-gradient-2': '#2e1a42', '--sheet-bg': 'rgba(220, 190, 255, 0.06)',
+                    '--sheet-border': 'rgba(200, 160, 255, 0.13)', '--sheet-shadow': 'rgba(0, 0, 0, 0.7)',
+                    '--card-bg': 'rgba(38, 22, 55, 0.75)', '--card-border': 'rgba(200, 160, 255, 0.08)',
+                    '--card-hover-border': 'rgba(190, 130, 250, 0.35)', '--text-primary': '#f6ecff',
+                    '--text-secondary': '#d4b8f0', '--text-muted': '#a98fd4', '--text-dim': '#7a5fa3',
+                    '--accent': '#d0a8ff', '--accent-bright': '#e0c4ff', '--accent-glow': '#c084fc',
+                    '--stat-bg': 'rgba(0, 0, 0, 0.32)', '--stat-value': '#e8d4ff', '--stat-mod-bg': 'rgba(0, 0, 0, 0.32)',
+                    '--stat-mod-text': '#c4a8e6', '--hp-bg': 'rgba(0, 0, 0, 0.52)', '--hp-fill-1': '#e34f8a',
+                    '--hp-fill-2': '#ff8ad0', '--hp-current': '#ff9fd0', '--hp-max': '#d4b8f0',
+                    '--skill-bg': 'rgba(0, 0, 0, 0.2)', '--skill-hover-bg': 'rgba(200, 160, 255, 0.06)',
+                    '--skill-name': '#e8d4ff', '--skill-bonus-bg': 'rgba(90, 40, 140, 0.6)',
+                    '--skill-bonus-text': '#d0a8ff', '--ability-bg': 'rgba(0, 0, 0, 0.2)',
+                    '--ability-name': '#d4b8f0', '--ability-desc': '#b59ad9', '--btn-bg': 'rgba(220, 190, 255, 0.07)',
+                    '--btn-border': 'rgba(200, 160, 255, 0.17)', '--btn-text': '#d4b8f0',
+                    '--btn-hover-bg': 'rgba(220, 190, 255, 0.16)', '--btn-hover-border': 'rgba(200, 150, 255, 0.5)',
+                    '--danger-border': 'rgba(255, 100, 140, 0.35)', '--danger-text': '#ffb0c4',
+                    '--danger-hover-bg': 'rgba(255, 80, 120, 0.15)', '--primary-border': 'rgba(190, 130, 250, 0.45)',
+                    '--primary-text': '#d0a8ff', '--primary-hover-bg': 'rgba(190, 130, 250, 0.16)', '--saved-color': '#a6e3a1'
+                }},
+                parchment: { label: 'Parchment', swatch: 'linear-gradient(135deg, #e8dcc0, #8b5e3c)', vars: {
+                    '--bg-gradient-1': '#d9c9a8', '--bg-gradient-2': '#c4b08a', '--sheet-bg': 'rgba(255, 250, 235, 0.75)',
+                    '--sheet-border': 'rgba(120, 90, 60, 0.2)', '--sheet-shadow': 'rgba(60, 40, 20, 0.4)',
+                    '--card-bg': 'rgba(255, 248, 230, 0.8)', '--card-border': 'rgba(140, 100, 70, 0.15)',
+                    '--card-hover-border': 'rgba(139, 94, 60, 0.45)', '--text-primary': '#2b1d0f',
+                    '--text-secondary': '#5a3e28', '--text-muted': '#7a5a3a', '--text-dim': '#9a7a5a',
+                    '--accent': '#6b4226', '--accent-bright': '#8b5e3c', '--accent-glow': '#c0854a',
+                    '--stat-bg': 'rgba(200, 180, 150, 0.35)', '--stat-value': '#2b1d0f', '--stat-mod-bg': 'rgba(200, 180, 150, 0.4)',
+                    '--stat-mod-text': '#5a3e28', '--hp-bg': 'rgba(200, 180, 150, 0.5)', '--hp-fill-1': '#c0392b',
+                    '--hp-fill-2': '#e67e22', '--hp-current': '#a93226', '--hp-max': '#6b4226',
+                    '--skill-bg': 'rgba(200, 180, 150, 0.25)', '--skill-hover-bg': 'rgba(200, 180, 150, 0.45)',
+                    '--skill-name': '#3a2a1a', '--skill-bonus-bg': 'rgba(139, 94, 60, 0.25)',
+                    '--skill-bonus-text': '#5a3e28', '--ability-bg': 'rgba(200, 180, 150, 0.25)',
+                    '--ability-name': '#3a2a1a', '--ability-desc': '#5a3e28', '--btn-bg': 'rgba(200, 180, 150, 0.35)',
+                    '--btn-border': 'rgba(120, 90, 60, 0.3)', '--btn-text': '#4a3020',
+                    '--btn-hover-bg': 'rgba(200, 180, 150, 0.55)', '--btn-hover-border': 'rgba(120, 90, 60, 0.55)',
+                    '--danger-border': 'rgba(180, 60, 40, 0.4)', '--danger-text': '#a93226',
+                    '--danger-hover-bg': 'rgba(180, 60, 40, 0.15)', '--primary-border': 'rgba(139, 94, 60, 0.5)',
+                    '--primary-text': '#6b4226', '--primary-hover-bg': 'rgba(139, 94, 60, 0.18)', '--saved-color': '#2e7d32'
+                }}
             };
 
-            // ---------- CLASS PRESETS (5 classes) ----------
+            // ---------- SKILL HINTS ----------
+            const SKILL_HINTS = {
+                "Athletics": "Strength check to climb, swim, jump, grapple, or shove. Used for physical feats.",
+                "Acrobatics": "Dexterity check to balance, tumble, escape a grapple, or perform stunts.",
+                "Sleight of Hand": "Dexterity check to pick pockets, plant items, or perform legerdemain.",
+                "Stealth": "Dexterity check to hide, move silently, and avoid detection.",
+                "Arcana": "Intelligence check to recall lore about spells, magic items, and planes.",
+                "History": "Intelligence check to recall lore about historical events, kingdoms, and wars.",
+                "Investigation": "Intelligence check to search for clues, deduce hidden objects, and solve puzzles.",
+                "Nature": "Intelligence check to recall lore about terrain, plants, animals, and weather.",
+                "Religion": "Intelligence check to recall lore about deities, rites, and religious hierarchies.",
+                "Animal Handling": "Wisdom check to calm, ride, or intuit an animal's intentions.",
+                "Insight": "Wisdom check to determine the true intentions of a creature (lies, motives).",
+                "Medicine": "Wisdom check to stabilize a dying creature or diagnose illness.",
+                "Perception": "Wisdom check to notice hidden things, listen, and spot danger. Passive Perception = 10 + bonus.",
+                "Survival": "Wisdom check to track, hunt, navigate, and avoid natural hazards.",
+                "Deception": "Charisma check to lie convincingly, disguise, or mislead.",
+                "Intimidation": "Charisma check to influence through threats or violence.",
+                "Performance": "Charisma check to delight an audience with music, dance, or acting.",
+                "Persuasion": "Charisma check to influence through tact, charm, and diplomacy."
+            };
+
+            // ---------- ABILITY HINTS (by name, fallback generic) ----------
+            const ABILITY_HINTS = {
+                "Second Wind": "Fighter (1st): As a bonus action, regain 1d10 + fighter level HP. Recharges on a short or long rest.",
+                "Action Surge": "Fighter (2nd): Take one additional action on your turn. Recharges on a short or long rest.",
+                "Fighting Style": "Fighter (1st): Choose a combat specialty. 'Dueling' gives +2 damage with a one-handed weapon.",
+                "Extra Attack": "Fighter (5th): Attack twice, instead of once, when you take the Attack action.",
+                "Arcane Recovery": "Wizard (1st): Once per day after a short rest, regain spell slots totaling half your wizard level.",
+                "Spellcasting": "Cast spells using the class's ability (INT for Wizard, WIS for Cleric/Ranger, CHA for Warlock). DC = 8 + prof + ability mod.",
+                "Fireball": "3rd-level evocation. 20-ft radius sphere, 8d6 fire damage, DEX save for half. Range 150 ft.",
+                "Mage Armor": "1st-level abjuration. Target's base AC becomes 13 + DEX modifier for 8 hours. No armor worn.",
+                "Sneak Attack": "Rogue (1st): Once per turn, deal extra damage (1d6 per 2 levels) when you have advantage or an ally is adjacent.",
+                "Cunning Action": "Rogue (2nd): As a bonus action, Dash, Disengage, or Hide.",
+                "Evasion": "Rogue (7th): On a DEX save for half damage, take none on success and half on failure.",
+                "Uncanny Dodge": "Rogue (5th): As a reaction, halve the damage from an attack you can see.",
+                "Channel Divinity": "Cleric (2nd): Channel divine energy for effects like Turn Undead. Uses per rest scale with level.",
+                "Divine Domain": "Cleric (1st): Choose a domain (e.g., Life) granting bonus spells and features.",
+                "Cure Wounds": "1st-level evocation. Touch a creature to restore 1d8 + spellcasting mod HP. Scales with slot level.",
+                "Favored Enemy": "Ranger (1st): Choose a type of creature. Gain advantage on Survival to track and INT checks to recall lore about them.",
+                "Natural Explorer": "Ranger (1st): Choose a terrain. While traveling there, gain benefits like difficult terrain not slowing the party.",
+                "Hunter's Mark": "1st-level divination. Mark a creature; deal +1d6 damage to it. Concentration, up to 1 hour."
+            };
+
+            const COMBAT_HINTS = {
+                "Initiative": "DEX modifier added to a d20 roll at the start of combat to determine turn order.",
+                "Armor Class": "How hard you are to hit. Attack rolls must equal or exceed this number to deal damage.",
+                "Speed": "How far you can move on your turn, in feet. Difficult terrain costs 2 ft per 1 ft moved.",
+                "Hit Dice": "Spent during a short rest to regain HP. Each die + CON mod per die used. Regain half on a long rest."
+            };
+
+            const OTHER_HINTS = {
+                "Languages": "Languages your character can speak, read, and write.",
+                "Proficiencies": "Weapons, armor, tools, and saves you are trained with. Add your proficiency bonus when using them."
+            };
+
+            // ---------- CLASS PRESETS ----------
             const CLASS_PRESETS = {
-                fighter: {
-                    label: 'Fighter',
-                    emoji: '⚔️',
-                    data: {
-                        name: "Aric Stormwind",
-                        class: "Fighter",
-                        stats: { str: 16, dex: 13, con: 15, int: 10, wis: 12, cha: 8 },
-                        hp: { current: 44, max: 44 },
-                        skills: [
-                            { name: "Athletics", bonus: 5, stat: "str" },
-                            { name: "Acrobatics", bonus: 1, stat: "dex" },
-                            { name: "Sleight of Hand", bonus: 1, stat: "dex" },
-                            { name: "Stealth", bonus: 1, stat: "dex" },
-                            { name: "Arcana", bonus: 0, stat: "int" },
-                            { name: "History", bonus: 0, stat: "int" },
-                            { name: "Investigation", bonus: 0, stat: "int" },
-                            { name: "Nature", bonus: 0, stat: "int" },
-                            { name: "Religion", bonus: 0, stat: "int" },
-                            { name: "Animal Handling", bonus: 1, stat: "wis" },
-                            { name: "Insight", bonus: 1, stat: "wis" },
-                            { name: "Medicine", bonus: 1, stat: "wis" },
-                            { name: "Perception", bonus: 3, stat: "wis" },
-                            { name: "Survival", bonus: 3, stat: "wis" },
-                            { name: "Deception", bonus: -1, stat: "cha" },
-                            { name: "Intimidation", bonus: 1, stat: "cha" },
-                            { name: "Performance", bonus: -1, stat: "cha" },
-                            { name: "Persuasion", bonus: -1, stat: "cha" }
-                        ],
-                        abilities: [
-                            { name: "Second Wind", desc: "1d10+5 HP, 1/short rest" },
-                            { name: "Action Surge", desc: "Extra action, 1/short rest" },
-                            { name: "Fighting Style", desc: "Dueling (+2 dmg)" },
-                            { name: "Extra Attack", desc: "2 attacks per action" }
-                        ],
-                        combat: [
-                            { name: "Initiative", desc: "+1" },
-                            { name: "Armor Class", desc: "18 (chain mail + shield)" },
-                            { name: "Speed", desc: "30 ft." },
-                            { name: "Hit Dice", desc: "5d10" }
-                        ],
-                        other: [
-                            { name: "Languages", desc: "Common, Dwarvish" },
-                            { name: "Proficiencies", desc: "All armor, shields, simple & martial weapons" }
-                        ]
-                    }
-                },
-                wizard: {
-                    label: 'Wizard',
-                    emoji: '🧙',
-                    data: {
-                        name: "Lyra Moonwhisper",
-                        class: "Wizard",
-                        stats: { str: 8, dex: 14, con: 12, int: 18, wis: 13, cha: 10 },
-                        hp: { current: 27, max: 27 },
-                        skills: [
-                            { name: "Athletics", bonus: -1, stat: "str" },
-                            { name: "Acrobatics", bonus: 2, stat: "dex" },
-                            { name: "Sleight of Hand", bonus: 2, stat: "dex" },
-                            { name: "Stealth", bonus: 2, stat: "dex" },
-                            { name: "Arcana", bonus: 7, stat: "int" },
-                            { name: "History", bonus: 7, stat: "int" },
-                            { name: "Investigation", bonus: 7, stat: "int" },
-                            { name: "Nature", bonus: 4, stat: "int" },
-                            { name: "Religion", bonus: 4, stat: "int" },
-                            { name: "Animal Handling", bonus: 1, stat: "wis" },
-                            { name: "Insight", bonus: 4, stat: "wis" },
-                            { name: "Medicine", bonus: 1, stat: "wis" },
-                            { name: "Perception", bonus: 1, stat: "wis" },
-                            { name: "Survival", bonus: 1, stat: "wis" },
-                            { name: "Deception", bonus: 0, stat: "cha" },
-                            { name: "Intimidation", bonus: 0, stat: "cha" },
-                            { name: "Performance", bonus: 0, stat: "cha" },
-                            { name: "Persuasion", bonus: 0, stat: "cha" }
-                        ],
-                        abilities: [
-                            { name: "Arcane Recovery", desc: "Recover spell slots 1/day" },
-                            { name: "Spellcasting", desc: "INT-based, DC 15" },
-                            { name: "Fireball", desc: "8d6 fire, 20 ft radius" },
-                            { name: "Mage Armor", desc: "AC 13 + DEX" }
-                        ],
-                        combat: [
-                            { name: "Initiative", desc: "+2" },
-                            { name: "Armor Class", desc: "15 (mage armor)" },
-                            { name: "Speed", desc: "30 ft." },
-                            { name: "Hit Dice", desc: "5d6" }
-                        ],
-                        other: [
-                            { name: "Languages", desc: "Common, Elvish, Draconic" },
-                            { name: "Proficiencies", desc: "Daggers, darts, slings, staves" }
-                        ]
-                    }
-                },
-                rogue: {
-                    label: 'Rogue',
-                    emoji: '🗡️',
-                    data: {
-                        name: "Vex Shadowstep",
-                        class: "Rogue",
-                        stats: { str: 10, dex: 18, con: 14, int: 12, wis: 13, cha: 14 },
-                        hp: { current: 33, max: 33 },
-                        skills: [
-                            { name: "Athletics", bonus: 0, stat: "str" },
-                            { name: "Acrobatics", bonus: 7, stat: "dex" },
-                            { name: "Sleight of Hand", bonus: 7, stat: "dex" },
-                            { name: "Stealth", bonus: 10, stat: "dex" },
-                            { name: "Arcana", bonus: 1, stat: "int" },
-                            { name: "History", bonus: 1, stat: "int" },
-                            { name: "Investigation", bonus: 4, stat: "int" },
-                            { name: "Nature", bonus: 1, stat: "int" },
-                            { name: "Religion", bonus: 1, stat: "int" },
-                            { name: "Animal Handling", bonus: 1, stat: "wis" },
-                            { name: "Insight", bonus: 4, stat: "wis" },
-                            { name: "Medicine", bonus: 1, stat: "wis" },
-                            { name: "Perception", bonus: 4, stat: "wis" },
-                            { name: "Survival", bonus: 1, stat: "wis" },
-                            { name: "Deception", bonus: 5, stat: "cha" },
-                            { name: "Intimidation", bonus: 2, stat: "cha" },
-                            { name: "Performance", bonus: 2, stat: "cha" },
-                            { name: "Persuasion", bonus: 5, stat: "cha" }
-                        ],
-                        abilities: [
-                            { name: "Sneak Attack", desc: "3d6 extra damage" },
-                            { name: "Cunning Action", desc: "Bonus action Dash/Disengage/Hide" },
-                            { name: "Evasion", desc: "Half damage on failed DEX save" },
-                            { name: "Uncanny Dodge", desc: "Halve attack damage" }
-                        ],
-                        combat: [
-                            { name: "Initiative", desc: "+4" },
-                            { name: "Armor Class", desc: "15 (studded leather)" },
-                            { name: "Speed", desc: "30 ft." },
-                            { name: "Hit Dice", desc: "5d8" }
-                        ],
-                        other: [
-                            { name: "Languages", desc: "Common, Thieves' Cant" },
-                            { name: "Proficiencies", desc: "Simple weapons, hand crossbows, rapiers" }
-                        ]
-                    }
-                },
-                cleric: {
-                    label: 'Cleric',
-                    emoji: '✨',
-                    data: {
-                        name: "Brother Aldric",
-                        class: "Cleric",
-                        stats: { str: 14, dex: 10, con: 14, int: 11, wis: 18, cha: 12 },
-                        hp: { current: 38, max: 38 },
-                        skills: [
-                            { name: "Athletics", bonus: 2, stat: "str" },
-                            { name: "Acrobatics", bonus: 0, stat: "dex" },
-                            { name: "Sleight of Hand", bonus: 0, stat: "dex" },
-                            { name: "Stealth", bonus: 0, stat: "dex" },
-                            { name: "Arcana", bonus: 3, stat: "int" },
-                            { name: "History", bonus: 3, stat: "int" },
-                            { name: "Investigation", bonus: 0, stat: "int" },
-                            { name: "Nature", bonus: 0, stat: "int" },
-                            { name: "Religion", bonus: 7, stat: "int" },
-                            { name: "Animal Handling", bonus: 4, stat: "wis" },
-                            { name: "Insight", bonus: 7, stat: "wis" },
-                            { name: "Medicine", bonus: 7, stat: "wis" },
-                            { name: "Perception", bonus: 4, stat: "wis" },
-                            { name: "Survival", bonus: 4, stat: "wis" },
-                            { name: "Deception", bonus: 1, stat: "cha" },
-                            { name: "Intimidation", bonus: 1, stat: "cha" },
-                            { name: "Performance", bonus: 1, stat: "cha" },
-                            { name: "Persuasion", bonus: 4, stat: "cha" }
-                        ],
-                        abilities: [
-                            { name: "Channel Divinity", desc: "Turn Undead, 2/short rest" },
-                            { name: "Divine Domain", desc: "Life Domain" },
-                            { name: "Spellcasting", desc: "WIS-based, DC 15" },
-                            { name: "Cure Wounds", desc: "2d8+4 healing" }
-                        ],
-                        combat: [
-                            { name: "Initiative", desc: "+0" },
-                            { name: "Armor Class", desc: "18 (chain mail + shield)" },
-                            { name: "Speed", desc: "30 ft." },
-                            { name: "Hit Dice", desc: "5d8" }
-                        ],
-                        other: [
-                            { name: "Languages", desc: "Common, Celestial" },
-                            { name: "Proficiencies", desc: "Light/medium armor, shields, simple weapons" }
-                        ]
-                    }
-                },
-                ranger: {
-                    label: 'Ranger',
-                    emoji: '🏹',
-                    data: {
-                        name: "Kaelen Thornwood",
-                        class: "Ranger",
-                        stats: { str: 12, dex: 18, con: 14, int: 10, wis: 16, cha: 8 },
-                        hp: { current: 40, max: 40 },
-                        skills: [
-                            { name: "Athletics", bonus: 4, stat: "str" },
-                            { name: "Acrobatics", bonus: 4, stat: "dex" },
-                            { name: "Sleight of Hand", bonus: 4, stat: "dex" },
-                            { name: "Stealth", bonus: 7, stat: "dex" },
-                            { name: "Arcana", bonus: 0, stat: "int" },
-                            { name: "History", bonus: 0, stat: "int" },
-                            { name: "Investigation", bonus: 3, stat: "int" },
-                            { name: "Nature", bonus: 3, stat: "int" },
-                            { name: "Religion", bonus: 0, stat: "int" },
-                            { name: "Animal Handling", bonus: 6, stat: "wis" },
-                            { name: "Insight", bonus: 3, stat: "wis" },
-                            { name: "Medicine", bonus: 3, stat: "wis" },
-                            { name: "Perception", bonus: 6, stat: "wis" },
-                            { name: "Survival", bonus: 6, stat: "wis" },
-                            { name: "Deception", bonus: -1, stat: "cha" },
-                            { name: "Intimidation", bonus: -1, stat: "cha" },
-                            { name: "Performance", bonus: -1, stat: "cha" },
-                            { name: "Persuasion", bonus: -1, stat: "cha" }
-                        ],
-                        abilities: [
-                            { name: "Favored Enemy", desc: "Beasts, monstrosities" },
-                            { name: "Natural Explorer", desc: "Forest terrain" },
-                            { name: "Hunter's Mark", desc: "+1d6 damage, concentration" },
-                            { name: "Extra Attack", desc: "2 attacks per action" }
-                        ],
-                        combat: [
-                            { name: "Initiative", desc: "+4" },
-                            { name: "Armor Class", desc: "16 (leather + shield)" },
-                            { name: "Speed", desc: "30 ft." },
-                            { name: "Hit Dice", desc: "5d10" }
-                        ],
-                        other: [
-                            { name: "Languages", desc: "Common, Elvish, Sylvan" },
-                            { name: "Proficiencies", desc: "Light/medium armor, shields, martial weapons" }
-                        ]
-                    }
-                }
+                fighter: { label: 'Fighter', emoji: '⚔️', data: {
+                    name: "Aric Stormwind", class: "Fighter",
+                    stats: { str: 16, dex: 13, con: 15, int: 10, wis: 12, cha: 8 },
+                    hp: { current: 44, max: 44 },
+                    skills: [
+                        { name: "Athletics", bonus: 5, stat: "str" }, { name: "Acrobatics", bonus: 1, stat: "dex" },
+                        { name: "Sleight of Hand", bonus: 1, stat: "dex" }, { name: "Stealth", bonus: 1, stat: "dex" },
+                        { name: "Arcana", bonus: 0, stat: "int" }, { name: "History", bonus: 0, stat: "int" },
+                        { name: "Investigation", bonus: 0, stat: "int" }, { name: "Nature", bonus: 0, stat: "int" },
+                        { name: "Religion", bonus: 0, stat: "int" }, { name: "Animal Handling", bonus: 1, stat: "wis" },
+                        { name: "Insight", bonus: 1, stat: "wis" }, { name: "Medicine", bonus: 1, stat: "wis" },
+                        { name: "Perception", bonus: 3, stat: "wis" }, { name: "Survival", bonus: 3, stat: "wis" },
+                        { name: "Deception", bonus: -1, stat: "cha" }, { name: "Intimidation", bonus: 1, stat: "cha" },
+                        { name: "Performance", bonus: -1, stat: "cha" }, { name: "Persuasion", bonus: -1, stat: "cha" }
+                    ],
+                    abilities: [
+                        { name: "Second Wind", desc: "1d10+5 HP, 1/short rest" },
+                        { name: "Action Surge", desc: "Extra action, 1/short rest" },
+                        { name: "Fighting Style", desc: "Dueling (+2 dmg)" },
+                        { name: "Extra Attack", desc: "2 attacks per action" }
+                    ],
+                    combat: [
+                        { name: "Initiative", desc: "+1" }, { name: "Armor Class", desc: "18 (chain mail + shield)" },
+                        { name: "Speed", desc: "30 ft." }, { name: "Hit Dice", desc: "5d10" }
+                    ],
+                    other: [
+                        { name: "Languages", desc: "Common, Dwarvish" },
+                        { name: "Proficiencies", desc: "All armor, shields, simple & martial weapons" }
+                    ]
+                }},
+                wizard: { label: 'Wizard', emoji: '🧙', data: {
+                    name: "Lyra Moonwhisper", class: "Wizard",
+                    stats: { str: 8, dex: 14, con: 12, int: 18, wis: 13, cha: 10 },
+                    hp: { current: 27, max: 27 },
+                    skills: [
+                        { name: "Athletics", bonus: -1, stat: "str" }, { name: "Acrobatics", bonus: 2, stat: "dex" },
+                        { name: "Sleight of Hand", bonus: 2, stat: "dex" }, { name: "Stealth", bonus: 2, stat: "dex" },
+                        { name: "Arcana", bonus: 7, stat: "int" }, { name: "History", bonus: 7, stat: "int" },
+                        { name: "Investigation", bonus: 7, stat: "int" }, { name: "Nature", bonus: 4, stat: "int" },
+                        { name: "Religion", bonus: 4, stat: "int" }, { name: "Animal Handling", bonus: 1, stat: "wis" },
+                        { name: "Insight", bonus: 4, stat: "wis" }, { name: "Medicine", bonus: 1, stat: "wis" },
+                        { name: "Perception", bonus: 1, stat: "wis" }, { name: "Survival", bonus: 1, stat: "wis" },
+                        { name: "Deception", bonus: 0, stat: "cha" }, { name: "Intimidation", bonus: 0, stat: "cha" },
+                        { name: "Performance", bonus: 0, stat: "cha" }, { name: "Persuasion", bonus: 0, stat: "cha" }
+                    ],
+                    abilities: [
+                        { name: "Arcane Recovery", desc: "Recover spell slots 1/day" },
+                        { name: "Spellcasting", desc: "INT-based, DC 15" },
+                        { name: "Fireball", desc: "8d6 fire, 20 ft radius" },
+                        { name: "Mage Armor", desc: "AC 13 + DEX" }
+                    ],
+                    combat: [
+                        { name: "Initiative", desc: "+2" }, { name: "Armor Class", desc: "15 (mage armor)" },
+                        { name: "Speed", desc: "30 ft." }, { name: "Hit Dice", desc: "5d6" }
+                    ],
+                    other: [
+                        { name: "Languages", desc: "Common, Elvish, Draconic" },
+                        { name: "Proficiencies", desc: "Daggers, darts, slings, staves" }
+                    ]
+                }},
+                rogue: { label: 'Rogue', emoji: '🗡️', data: {
+                    name: "Vex Shadowstep", class: "Rogue",
+                    stats: { str: 10, dex: 18, con: 14, int: 12, wis: 13, cha: 14 },
+                    hp: { current: 33, max: 33 },
+                    skills: [
+                        { name: "Athletics", bonus: 0, stat: "str" }, { name: "Acrobatics", bonus: 7, stat: "dex" },
+                        { name: "Sleight of Hand", bonus: 7, stat: "dex" }, { name: "Stealth", bonus: 10, stat: "dex" },
+                        { name: "Arcana", bonus: 1, stat: "int" }, { name: "History", bonus: 1, stat: "int" },
+                        { name: "Investigation", bonus: 4, stat: "int" }, { name: "Nature", bonus: 1, stat: "int" },
+                        { name: "Religion", bonus: 1, stat: "int" }, { name: "Animal Handling", bonus: 1, stat: "wis" },
+                        { name: "Insight", bonus: 4, stat: "wis" }, { name: "Medicine", bonus: 1, stat: "wis" },
+                        { name: "Perception", bonus: 4, stat: "wis" }, { name: "Survival", bonus: 1, stat: "wis" },
+                        { name: "Deception", bonus: 5, stat: "cha" }, { name: "Intimidation", bonus: 2, stat: "cha" },
+                        { name: "Performance", bonus: 2, stat: "cha" }, { name: "Persuasion", bonus: 5, stat: "cha" }
+                    ],
+                    abilities: [
+                        { name: "Sneak Attack", desc: "3d6 extra damage" },
+                        { name: "Cunning Action", desc: "Bonus action Dash/Disengage/Hide" },
+                        { name: "Evasion", desc: "Half damage on failed DEX save" },
+                        { name: "Uncanny Dodge", desc: "Halve attack damage" }
+                    ],
+                    combat: [
+                        { name: "Initiative", desc: "+4" }, { name: "Armor Class", desc: "15 (studded leather)" },
+                        { name: "Speed", desc: "30 ft." }, { name: "Hit Dice", desc: "5d8" }
+                    ],
+                    other: [
+                        { name: "Languages", desc: "Common, Thieves' Cant" },
+                        { name: "Proficiencies", desc: "Simple weapons, hand crossbows, rapiers" }
+                    ]
+                }},
+                cleric: { label: 'Cleric', emoji: '✨', data: {
+                    name: "Brother Aldric", class: "Cleric",
+                    stats: { str: 14, dex: 10, con: 14, int: 11, wis: 18, cha: 12 },
+                    hp: { current: 38, max: 38 },
+                    skills: [
+                        { name: "Athletics", bonus: 2, stat: "str" }, { name: "Acrobatics", bonus: 0, stat: "dex" },
+                        { name: "Sleight of Hand", bonus: 0, stat: "dex" }, { name: "Stealth", bonus: 0, stat: "dex" },
+                        { name: "Arcana", bonus: 3, stat: "int" }, { name: "History", bonus: 3, stat: "int" },
+                        { name: "Investigation", bonus: 0, stat: "int" }, { name: "Nature", bonus: 0, stat: "int" },
+                        { name: "Religion", bonus: 7, stat: "int" }, { name: "Animal Handling", bonus: 4, stat: "wis" },
+                        { name: "Insight", bonus: 7, stat: "wis" }, { name: "Medicine", bonus: 7, stat: "wis" },
+                        { name: "Perception", bonus: 4, stat: "wis" }, { name: "Survival", bonus: 4, stat: "wis" },
+                        { name: "Deception", bonus: 1, stat: "cha" }, { name: "Intimidation", bonus: 1, stat: "cha" },
+                        { name: "Performance", bonus: 1, stat: "cha" }, { name: "Persuasion", bonus: 4, stat: "cha" }
+                    ],
+                    abilities: [
+                        { name: "Channel Divinity", desc: "Turn Undead, 2/short rest" },
+                        { name: "Divine Domain", desc: "Life Domain" },
+                        { name: "Spellcasting", desc: "WIS-based, DC 15" },
+                        { name: "Cure Wounds", desc: "2d8+4 healing" }
+                    ],
+                    combat: [
+                        { name: "Initiative", desc: "+0" }, { name: "Armor Class", desc: "18 (chain mail + shield)" },
+                        { name: "Speed", desc: "30 ft." }, { name: "Hit Dice", desc: "5d8" }
+                    ],
+                    other: [
+                        { name: "Languages", desc: "Common, Celestial" },
+                        { name: "Proficiencies", desc: "Light/medium armor, shields, simple weapons" }
+                    ]
+                }},
+                ranger: { label: 'Ranger', emoji: '🏹', data: {
+                    name: "Kaelen Thornwood", class: "Ranger",
+                    stats: { str: 12, dex: 18, con: 14, int: 10, wis: 16, cha: 8 },
+                    hp: { current: 40, max: 40 },
+                    skills: [
+                        { name: "Athletics", bonus: 4, stat: "str" }, { name: "Acrobatics", bonus: 4, stat: "dex" },
+                        { name: "Sleight of Hand", bonus: 4, stat: "dex" }, { name: "Stealth", bonus: 7, stat: "dex" },
+                        { name: "Arcana", bonus: 0, stat: "int" }, { name: "History", bonus: 0, stat: "int" },
+                        { name: "Investigation", bonus: 3, stat: "int" }, { name: "Nature", bonus: 3, stat: "int" },
+                        { name: "Religion", bonus: 0, stat: "int" }, { name: "Animal Handling", bonus: 6, stat: "wis" },
+                        { name: "Insight", bonus: 3, stat: "wis" }, { name: "Medicine", bonus: 3, stat: "wis" },
+                        { name: "Perception", bonus: 6, stat: "wis" }, { name: "Survival", bonus: 6, stat: "wis" },
+                        { name: "Deception", bonus: -1, stat: "cha" }, { name: "Intimidation", bonus: -1, stat: "cha" },
+                        { name: "Performance", bonus: -1, stat: "cha" }, { name: "Persuasion", bonus: -1, stat: "cha" }
+                    ],
+                    abilities: [
+                        { name: "Favored Enemy", desc: "Beasts, monstrosities" },
+                        { name: "Natural Explorer", desc: "Forest terrain" },
+                        { name: "Hunter's Mark", desc: "+1d6 damage, concentration" },
+                        { name: "Extra Attack", desc: "2 attacks per action" }
+                    ],
+                    combat: [
+                        { name: "Initiative", desc: "+4" }, { name: "Armor Class", desc: "16 (leather + shield)" },
+                        { name: "Speed", desc: "30 ft." }, { name: "Hit Dice", desc: "5d10" }
+                    ],
+                    other: [
+                        { name: "Languages", desc: "Common, Elvish, Sylvan" },
+                        { name: "Proficiencies", desc: "Light/medium armor, shields, martial weapons" }
+                    ]
+                }}
             };
 
             const DEFAULT_DATA = JSON.parse(JSON.stringify(CLASS_PRESETS.fighter.data));
@@ -937,24 +718,62 @@
             const resetHpBtn = document.getElementById('resetHpBtn');
             const clearSavedBtn = document.getElementById('clearSavedBtn');
             const exportBtn = document.getElementById('exportBtn');
+            const exportPdfBtn = document.getElementById('exportPdfBtn');
             const importBtn = document.getElementById('importBtn');
             const importFile = document.getElementById('importFile');
             const saveIndicator = document.getElementById('saveIndicator');
             const classSelectorBar = document.getElementById('classSelectorBar');
             const palettePicker = document.getElementById('palettePicker');
+            const tooltipEl = document.getElementById('tooltip');
+
+            // ---------- TOOLTIP LOGIC ----------
+            let currentHintTarget = null;
+            function showTooltip(target, title, body) {
+                tooltipEl.innerHTML = `<span class="tt-title">${title}</span><span class="tt-body">${body}</span>`;
+                tooltipEl.classList.add('visible');
+                positionTooltip(target);
+                currentHintTarget = target;
+            }
+            function positionTooltip(target) {
+                const rect = target.getBoundingClientRect();
+                const ttRect = tooltipEl.getBoundingClientRect();
+                let left = rect.left + rect.width / 2 - ttRect.width / 2;
+                let top = rect.top - ttRect.height - 10;
+                if (top < 8) top = rect.bottom + 10;
+                if (left < 8) left = 8;
+                if (left + ttRect.width > window.innerWidth - 8) left = window.innerWidth - ttRect.width - 8;
+                tooltipEl.style.left = left + 'px';
+                tooltipEl.style.top = top + 'px';
+            }
+            function hideTooltip() {
+                tooltipEl.classList.remove('visible');
+                currentHintTarget = null;
+            }
+            function attachHint(el, title, body) {
+                const show = (e) => { e.stopPropagation(); showTooltip(el, title, body); };
+                el.addEventListener('mouseenter', show);
+                el.addEventListener('mouseleave', hideTooltip);
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (currentHintTarget === el) hideTooltip();
+                    else showTooltip(el, title, body);
+                });
+            }
+            window.addEventListener('scroll', hideTooltip, true);
+            window.addEventListener('resize', hideTooltip);
+            document.addEventListener('click', (e) => {
+                if (currentHintTarget && !currentHintTarget.contains(e.target)) hideTooltip();
+            });
 
             // ---------- THEME ----------
             function applyTheme(themeName) {
                 const theme = THEMES[themeName] || THEMES[DEFAULT_THEME];
                 const root = document.documentElement;
-                Object.entries(theme.vars).forEach(([key, val]) => {
-                    root.style.setProperty(key, val);
-                });
+                Object.entries(theme.vars).forEach(([key, val]) => root.style.setProperty(key, val));
                 currentTheme = themeName;
                 try { localStorage.setItem(THEME_KEY, themeName); } catch (e) {}
                 updateSwatchActive();
             }
-
             function buildPalettePicker() {
                 palettePicker.innerHTML = '';
                 Object.entries(THEMES).forEach(([key, theme]) => {
@@ -968,7 +787,6 @@
                 });
                 updateSwatchActive();
             }
-
             function updateSwatchActive() {
                 document.querySelectorAll('.palette-swatch').forEach(sw => {
                     sw.classList.toggle('active', sw.dataset.theme === currentTheme);
@@ -977,11 +795,9 @@
 
             // ---------- CLASS SELECTOR ----------
             function buildClassSelector() {
-                // Clear existing pills but keep the label
                 const label = classSelectorBar.querySelector('.class-selector-label');
                 classSelectorBar.innerHTML = '';
                 if (label) classSelectorBar.appendChild(label);
-
                 Object.entries(CLASS_PRESETS).forEach(([key, preset]) => {
                     const pill = document.createElement('button');
                     pill.className = 'class-pill';
@@ -992,16 +808,14 @@
                 });
                 updateClassPillActive();
             }
-
             function updateClassPillActive() {
-                const currentClass = characterData.class || '';
+                const currentClass = (characterData.class || '').toLowerCase();
                 document.querySelectorAll('.class-pill').forEach(pill => {
                     const key = pill.dataset.classKey;
-                    const presetLabel = CLASS_PRESETS[key]?.label || '';
-                    pill.classList.toggle('active', currentClass.toLowerCase().includes(presetLabel.toLowerCase()));
+                    const presetLabel = (CLASS_PRESETS[key]?.label || '').toLowerCase();
+                    pill.classList.toggle('active', currentClass.includes(presetLabel));
                 });
             }
-
             function loadClassPreset(key) {
                 const preset = CLASS_PRESETS[key];
                 if (!preset) return;
@@ -1009,30 +823,18 @@
                 characterData = JSON.parse(JSON.stringify(preset.data));
                 renderSheet();
                 saveToLocalStorage();
-                updateClassPillActive();
             }
 
             // ---------- PERSISTENCE ----------
             function saveToLocalStorage() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(characterData));
-                    showSaved();
-                } catch (e) {
-                    console.warn('Could not save to localStorage', e);
-                }
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(characterData)); showSaved(); }
+                catch (e) { console.warn('Could not save to localStorage', e); }
             }
-
             function loadFromLocalStorage() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    return raw ? JSON.parse(raw) : null;
-                } catch (e) { return null; }
+                try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; }
+                catch (e) { return null; }
             }
-
-            function clearLocalStorage() {
-                try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-            }
-
+            function clearLocalStorage() { try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} }
             let savedTimer = null;
             function showSaved() {
                 saveIndicator.textContent = '✓ Saved locally';
@@ -1044,26 +846,17 @@
                 }, 2000);
             }
 
-            // ---------- MODIFIERS ----------
             function getModifier(score) { return Math.floor((score - 10) / 2); }
 
             // ---------- RENDER ----------
             function renderSheet() {
-                renderIdentity();
-                renderStats();
-                renderHP();
-                renderSkills();
-                renderAbilities();
-                renderCombat();
-                renderOther();
-                updateClassPillActive();
+                renderIdentity(); renderStats(); renderHP(); renderSkills();
+                renderAbilities(); renderCombat(); renderOther(); updateClassPillActive();
             }
-
             function renderIdentity() {
                 charNameEl.textContent = characterData.name;
                 charClassEl.textContent = characterData.class;
             }
-
             function renderStats() {
                 const stats = characterData.stats;
                 const statKeys = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
@@ -1073,12 +866,11 @@
                     const val = stats[key];
                     const mod = getModifier(val);
                     const modStr = (mod >= 0 ? '+' : '') + mod;
-                    html += `
-                        <div class="stat-item">
-                            <div class="stat-label">${statLabels[key]}</div>
-                            <span class="stat-value" data-stat="${key}" title="Click to edit">${val}</span>
-                            <span class="stat-mod" data-statmod="${key}" title="Click to edit modifier">${modStr}</span>
-                        </div>`;
+                    html += `<div class="stat-item">
+                        <div class="stat-label">${statLabels[key]}</div>
+                        <span class="stat-value" data-stat="${key}" title="Click to edit">${val}</span>
+                        <span class="stat-mod" data-statmod="${key}" title="Click to edit modifier">${modStr}</span>
+                    </div>`;
                 }
                 statsGrid.innerHTML = html;
 
@@ -1090,15 +882,10 @@
                         if (newVal === null) return;
                         const parsed = parseInt(newVal, 10);
                         if (!isNaN(parsed) && parsed >= 1 && parsed <= 30) {
-                            characterData.stats[statKey] = parsed;
-                            renderStats();
-                            saveToLocalStorage();
-                        } else {
-                            alert('Please enter a valid number between 1 and 30.');
-                        }
+                            characterData.stats[statKey] = parsed; renderStats(); saveToLocalStorage();
+                        } else { alert('Please enter a valid number between 1 and 30.'); }
                     });
                 });
-
                 document.querySelectorAll('.stat-mod').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
@@ -1111,35 +898,25 @@
                             let newScore = 10 + 2 * parsedMod;
                             newScore = Math.max(1, Math.min(30, newScore));
                             characterData.stats[statKey] = newScore;
-                            renderStats();
-                            saveToLocalStorage();
-                        } else {
-                            alert('Please enter a valid number.');
-                        }
+                            renderStats(); saveToLocalStorage();
+                        } else { alert('Please enter a valid number.'); }
                     });
                 });
             }
-
             function renderHP() {
                 const { current, max } = characterData.hp;
                 hpCurrentEl.textContent = current;
                 hpMaxEl.textContent = max;
                 const pct = max > 0 ? Math.min(100, Math.max(0, (current / max) * 100)) : 0;
                 hpFill.style.width = pct + '%';
-
                 hpCurrentEl.onclick = () => {
                     const newCurrent = prompt('Enter current hit points:', characterData.hp.current);
                     if (newCurrent === null) return;
                     const parsed = parseInt(newCurrent, 10);
                     if (!isNaN(parsed) && parsed >= 0 && parsed <= characterData.hp.max) {
-                        characterData.hp.current = parsed;
-                        renderHP();
-                        saveToLocalStorage();
-                    } else {
-                        alert(`HP must be between 0 and ${characterData.hp.max}.`);
-                    }
+                        characterData.hp.current = parsed; renderHP(); saveToLocalStorage();
+                    } else { alert(`HP must be between 0 and ${characterData.hp.max}.`); }
                 };
-
                 hpMaxEl.onclick = () => {
                     const newMax = prompt('Enter maximum hit points:', characterData.hp.max);
                     if (newMax === null) return;
@@ -1147,38 +924,36 @@
                     if (!isNaN(parsed) && parsed > 0) {
                         characterData.hp.max = parsed;
                         if (characterData.hp.current > parsed) characterData.hp.current = parsed;
-                        renderHP();
-                        saveToLocalStorage();
-                    } else {
-                        alert('Max HP must be a positive number.');
-                    }
+                        renderHP(); saveToLocalStorage();
+                    } else { alert('Max HP must be a positive number.'); }
                 };
             }
 
             function renderSkills() {
                 let html = '';
                 characterData.skills.forEach((skill, idx) => {
-                    html += `
-                        <div class="skill-row">
-                            <span class="skill-name" data-skillidx="${idx}" title="Click to edit name">${skill.name}</span>
-                            <span class="skill-bonus" data-skillidx="${idx}" title="Click to edit bonus">${skill.bonus >= 0 ? '+' : ''}${skill.bonus}</span>
-                        </div>`;
+                    const hint = SKILL_HINTS[skill.name] || "A skill check. Hover the name for more details when available.";
+                    html += `<div class="skill-row">
+                        <span class="skill-name">
+                            <span class="skill-label" data-skillidx="${idx}" title="Click to edit name">${skill.name}</span>
+                            <span class="skill-hint-btn" data-hint-skill="${skill.name}">?</span>
+                        </span>
+                        <span class="skill-bonus" data-skillidx="${idx}" title="Click to edit bonus">${skill.bonus >= 0 ? '+' : ''}${skill.bonus}</span>
+                    </div>`;
                 });
                 skillsList.innerHTML = html;
 
-                document.querySelectorAll('.skill-name').forEach(el => {
+                document.querySelectorAll('.skill-label').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.skillidx, 10);
                         const newName = prompt('Edit skill name:', characterData.skills[idx].name);
                         if (newName !== null && newName.trim() !== '') {
                             characterData.skills[idx].name = newName.trim();
-                            renderSkills();
-                            saveToLocalStorage();
+                            renderSkills(); saveToLocalStorage();
                         }
                     });
                 });
-
                 document.querySelectorAll('.skill-bonus').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
@@ -1186,89 +961,87 @@
                         const newBonus = prompt('Edit skill bonus (e.g., 5 or -2):', characterData.skills[idx].bonus);
                         if (newBonus === null) return;
                         const parsed = parseInt(newBonus, 10);
-                        if (!isNaN(parsed)) {
-                            characterData.skills[idx].bonus = parsed;
-                            renderSkills();
-                            saveToLocalStorage();
-                        } else {
-                            alert('Please enter a valid number.');
-                        }
+                        if (!isNaN(parsed)) { characterData.skills[idx].bonus = parsed; renderSkills(); saveToLocalStorage(); }
+                        else { alert('Please enter a valid number.'); }
                     });
+                });
+
+                // Attach skill hint handlers
+                document.querySelectorAll('.skill-hint-btn').forEach(btn => {
+                    const skillName = btn.dataset.hintSkill;
+                    const hintText = SKILL_HINTS[skillName] || "A skill check. Hover the name for more details when available.";
+                    attachHint(btn, skillName, hintText);
                 });
             }
 
             function renderAbilities() {
                 let html = '';
                 characterData.abilities.forEach((ab, idx) => {
-                    html += `
-                        <div class="ability-item">
-                            <span class="ability-name" data-abilityidx="${idx}" title="Click to edit name">${ab.name}</span>
-                            <span class="ability-desc" data-abilityidx="${idx}" title="Click to edit description">${ab.desc}</span>
-                        </div>`;
+                    const hint = ABILITY_HINTS[ab.name] || "A special class feature or spell. Hover for details when available.";
+                    html += `<div class="ability-item">
+                        <span class="ability-name">
+                            <span class="ability-label" data-abilityidx="${idx}" title="Click to edit name">${ab.name}</span>
+                            <span class="ability-hint-btn" data-hint-ability="${ab.name}">?</span>
+                        </span>
+                        <span class="ability-desc" data-abilityidx="${idx}" title="Click to edit description">${ab.desc}</span>
+                    </div>`;
                 });
                 abilitiesList.innerHTML = html;
 
-                document.querySelectorAll('.ability-name').forEach(el => {
+                document.querySelectorAll('.ability-label').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.abilityidx, 10);
                         const newName = prompt('Edit ability name:', characterData.abilities[idx].name);
                         if (newName !== null && newName.trim() !== '') {
                             characterData.abilities[idx].name = newName.trim();
-                            renderAbilities();
-                            saveToLocalStorage();
+                            renderAbilities(); saveToLocalStorage();
                         }
                     });
                 });
-
                 document.querySelectorAll('.ability-desc').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.abilityidx, 10);
                         const newDesc = prompt('Edit ability description:', characterData.abilities[idx].desc);
-                        if (newDesc !== null) {
-                            characterData.abilities[idx].desc = newDesc;
-                            renderAbilities();
-                            saveToLocalStorage();
-                        }
+                        if (newDesc !== null) { characterData.abilities[idx].desc = newDesc; renderAbilities(); saveToLocalStorage(); }
                     });
+                });
+                document.querySelectorAll('.ability-hint-btn').forEach(btn => {
+                    const abilityName = btn.dataset.hintAbility;
+                    const hintText = ABILITY_HINTS[abilityName] || "A special class feature or spell. Hover for details when available.";
+                    attachHint(btn, abilityName, hintText);
                 });
             }
 
             function renderCombat() {
                 let html = '';
                 characterData.combat.forEach((item, idx) => {
-                    html += `
-                        <div class="ability-item">
-                            <span class="ability-name" data-combatidx="${idx}" title="Click to edit name">${item.name}</span>
-                            <span class="ability-desc" data-combatidx="${idx}" title="Click to edit description">${item.desc}</span>
-                        </div>`;
+                    html += `<div class="ability-item">
+                        <span class="ability-name">
+                            <span class="combat-label" data-combatidx="${idx}" title="Click to edit name">${item.name}</span>
+                        </span>
+                        <span class="ability-desc" data-combatidx="${idx}" title="Click to edit description">${item.desc}</span>
+                    </div>`;
                 });
                 combatList.innerHTML = html;
-
-                document.querySelectorAll('.ability-name[data-combatidx]').forEach(el => {
+                document.querySelectorAll('.combat-label').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.combatidx, 10);
                         const newName = prompt('Edit combat field name:', characterData.combat[idx].name);
                         if (newName !== null && newName.trim() !== '') {
                             characterData.combat[idx].name = newName.trim();
-                            renderCombat();
-                            saveToLocalStorage();
+                            renderCombat(); saveToLocalStorage();
                         }
                     });
                 });
-
                 document.querySelectorAll('.ability-desc[data-combatidx]').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.combatidx, 10);
                         const newDesc = prompt('Edit combat description:', characterData.combat[idx].desc);
-                        if (newDesc !== null) {
-                            characterData.combat[idx].desc = newDesc;
-                            renderCombat();
-                            saveToLocalStorage();
-                        }
+                        if (newDesc !== null) { characterData.combat[idx].desc = newDesc; renderCombat(); saveToLocalStorage(); }
                     });
                 });
             }
@@ -1276,37 +1049,31 @@
             function renderOther() {
                 let html = '';
                 characterData.other.forEach((item, idx) => {
-                    html += `
-                        <div class="ability-item">
-                            <span class="ability-name" data-otheridx="${idx}" title="Click to edit name">${item.name}</span>
-                            <span class="ability-desc" data-otheridx="${idx}" title="Click to edit description">${item.desc}</span>
-                        </div>`;
+                    html += `<div class="ability-item">
+                        <span class="ability-name">
+                            <span class="other-label" data-otheridx="${idx}" title="Click to edit name">${item.name}</span>
+                        </span>
+                        <span class="ability-desc" data-otheridx="${idx}" title="Click to edit description">${item.desc}</span>
+                    </div>`;
                 });
                 otherList.innerHTML = html;
-
-                document.querySelectorAll('.ability-name[data-otheridx]').forEach(el => {
+                document.querySelectorAll('.other-label').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.otheridx, 10);
                         const newName = prompt('Edit other field name:', characterData.other[idx].name);
                         if (newName !== null && newName.trim() !== '') {
                             characterData.other[idx].name = newName.trim();
-                            renderOther();
-                            saveToLocalStorage();
+                            renderOther(); saveToLocalStorage();
                         }
                     });
                 });
-
                 document.querySelectorAll('.ability-desc[data-otheridx]').forEach(el => {
                     el.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const idx = parseInt(el.dataset.otheridx, 10);
                         const newDesc = prompt('Edit other description:', characterData.other[idx].desc);
-                        if (newDesc !== null) {
-                            characterData.other[idx].desc = newDesc;
-                            renderOther();
-                            saveToLocalStorage();
-                        }
+                        if (newDesc !== null) { characterData.other[idx].desc = newDesc; renderOther(); saveToLocalStorage(); }
                     });
                 });
             }
@@ -1314,43 +1081,142 @@
             charNameEl.addEventListener('click', () => {
                 const newName = prompt('Enter character name:', characterData.name);
                 if (newName !== null && newName.trim() !== '') {
-                    characterData.name = newName.trim();
-                    renderIdentity();
-                    saveToLocalStorage();
+                    characterData.name = newName.trim(); renderIdentity(); saveToLocalStorage();
                 }
             });
-
             charClassEl.addEventListener('click', () => {
                 const newClass = prompt('Enter class:', characterData.class);
                 if (newClass !== null && newClass.trim() !== '') {
-                    characterData.class = newClass.trim();
-                    renderIdentity();
-                    saveToLocalStorage();
-                    updateClassPillActive();
+                    characterData.class = newClass.trim(); renderIdentity(); saveToLocalStorage(); updateClassPillActive();
                 }
             });
-
             resetHpBtn.addEventListener('click', () => {
-                characterData.hp.current = characterData.hp.max;
-                renderHP();
-                saveToLocalStorage();
+                characterData.hp.current = characterData.hp.max; renderHP(); saveToLocalStorage();
             });
 
+            // ---------- EXPORT / IMPORT ----------
             exportBtn.addEventListener('click', () => {
                 const blob = new Blob([JSON.stringify(characterData, null, 2)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url;
-                a.download = 'properties.json';
-                a.click();
+                a.href = url; a.download = 'properties.json'; a.click();
                 URL.revokeObjectURL(url);
             });
 
-            importBtn.addEventListener('click', () => importFile.click());
+            exportPdfBtn.addEventListener('click', () => {
+                // Open a clean print-friendly copy in a new tab, then trigger print.
+                // This preserves the current data (including uncommitted edits) and
+                // avoids popup-blocking issues since it's triggered by a user click.
+                const printWindow = window.open('', '_blank', 'width=1000,height=800');
+                if (!printWindow) {
+                    alert('Please allow popups for this site to export as PDF.');
+                    return;
+                }
+                const sheetHTML = document.getElementById('sheet').outerHTML;
+                // Copy the current theme variables so the print view matches
+                const rootStyles = getComputedStyle(document.documentElement);
+                const themeVars = [];
+                Object.keys(THEMES[currentTheme].vars).forEach(k => {
+                    themeVars.push(`${k}: ${rootStyles.getPropertyValue(k).trim()};`);
+                });
 
+                const printDoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>${characterData.name} — D&D Character Sheet</title>
+<style>
+:root { ${themeVars.join(' ')} }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif; background: #fff; color: #1a1a1a; padding: 1.2cm; }
+h1 { font-size: 2rem; margin-bottom: 0.2rem; }
+.subtitle { font-size: 1rem; color: #555; margin-bottom: 1.2rem; padding-bottom: 0.6rem; border-bottom: 2px solid #333; }
+.grid { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 1rem; }
+.card { border: 1px solid #bbb; border-radius: 0.5rem; padding: 0.7rem 0.8rem; background: #fff; break-inside: avoid; margin-bottom: 0.6rem; }
+.card h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: #333; border-bottom: 1px solid #999; padding-bottom: 0.3rem; margin-bottom: 0.5rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.stat { background: #f7f7f7; border: 1px solid #ddd; border-radius: 0.4rem; text-align: center; padding: 0.4rem 0.2rem; }
+.stat .lbl { font-size: 0.65rem; color: #555; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat .val { font-size: 1.3rem; font-weight: 700; color: #1a1a1a; }
+.stat .mod { font-size: 0.75rem; background: #e8e8e8; border-radius: 20px; padding: 0.05rem 0.5rem; display: inline-block; color: #333; }
+.hp { display: flex; justify-content: space-between; font-size: 0.85rem; color: #333; margin-bottom: 0.2rem; }
+.hp .cur { color: #a93226; font-weight: 700; }
+.bar { height: 0.7rem; background: #e0e0e0; border-radius: 20px; overflow: hidden; border: 1px solid #bbb; }
+.bar > div { height: 100%; background: #c0392b; }
+.row { display: flex; justify-content: space-between; align-items: center; background: #f7f7f7; border: 1px solid #ddd; border-radius: 0.5rem; padding: 0.35rem 0.6rem; margin-bottom: 0.3rem; font-size: 0.82rem; }
+.row .nm { color: #1a1a1a; font-weight: 500; }
+.row .bn { color: #1a1a1a; font-weight: 700; background: #e0e0e0; border-radius: 20px; padding: 0.05rem 0.5rem; font-size: 0.75rem; }
+.row .ds { color: #444; font-size: 0.75rem; text-align: right; max-width: 60%; }
+.footer { text-align: center; font-size: 0.7rem; color: #999; margin-top: 1rem; border-top: 1px solid #ddd; padding-top: 0.5rem; }
+@page { size: A4; margin: 1.2cm; }
+@media print { body { padding: 0; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>${escapeHTML(characterData.name)}</h1>
+<div class="subtitle">${escapeHTML(characterData.class)}</div>
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>Ability Scores</h2>
+      <div class="stats">
+        ${['str','dex','con','int','wis','cha'].map(k => {
+            const v = characterData.stats[k];
+            const m = getModifier(v);
+            return `<div class="stat"><div class="lbl">${k.toUpperCase()}</div><div class="val">${v}</div><div class="mod">${m >= 0 ? '+' : ''}${m}</div></div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <h2>Hit Points</h2>
+      <div class="hp"><span class="cur">${characterData.hp.current}</span><span>${characterData.hp.max}</span></div>
+      <div class="bar"><div style="width:${characterData.hp.max ? (characterData.hp.current / characterData.hp.max * 100) : 0}%"></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Saving Throws &amp; Skills</h2>
+      ${characterData.skills.map(s => `<div class="row"><span class="nm">${escapeHTML(s.name)}</span><span class="bn">${s.bonus >= 0 ? '+' : ''}${s.bonus}</span></div>`).join('')}
+    </div>
+    <div class="card">
+      <h2>Special Abilities</h2>
+      ${characterData.abilities.map(a => `<div class="row"><span class="nm">${escapeHTML(a.name)}</span><span class="ds">${escapeHTML(a.desc)}</span></div>`).join('')}
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Combat</h2>
+      ${characterData.combat.map(c => `<div class="row"><span class="nm">${escapeHTML(c.name)}</span><span class="ds">${escapeHTML(c.desc)}</span></div>`).join('')}
+    </div>
+    <div class="card">
+      <h2>Other</h2>
+      ${characterData.other.map(o => `<div class="row"><span class="nm">${escapeHTML(o.name)}</span><span class="ds">${escapeHTML(o.desc)}</span></div>`).join('')}
+    </div>
+  </div>
+</div>
+<div class="footer">D&amp;D Character Sheet — generated from your browser on ${new Date().toLocaleDateString()}</div>
+<script>
+window.onload = function() {
+  setTimeout(function() { window.print(); }, 250);
+};
+<\/script>
+</body>
+</html>`;
+
+                printWindow.document.open();
+                printWindow.document.write(printDoc);
+                printWindow.document.close();
+            });
+
+            function escapeHTML(str) {
+                return String(str).replace(/[&<>"']/g, function(s) {
+                    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[s];
+                });
+            }
+
+            importBtn.addEventListener('click', () => importFile.click());
             importFile.addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
+                const file = e.target.files[0]; if (!file) return;
                 const reader = new FileReader();
                 reader.onload = (ev) => {
                     try {
@@ -1365,12 +1231,9 @@
                             combat: parsed.combat || DEFAULT_DATA.combat,
                             other: parsed.other || DEFAULT_DATA.other
                         };
-                        renderSheet();
-                        saveToLocalStorage();
+                        renderSheet(); saveToLocalStorage();
                         alert('Character imported successfully.');
-                    } catch (err) {
-                        alert('Could not parse JSON file. Please check the format.');
-                    }
+                    } catch (err) { alert('Could not parse JSON file. Please check the format.'); }
                     importFile.value = '';
                 };
                 reader.readAsText(file);
@@ -1378,18 +1241,14 @@
 
             clearSavedBtn.addEventListener('click', () => {
                 if (!confirm('Clear saved data and reload from properties.json?')) return;
-                clearLocalStorage();
-                loadProperties();
+                clearLocalStorage(); loadProperties();
             });
-
             resetAllBtn.addEventListener('click', () => {
                 if (!confirm('Reset all character data to defaults? This will also clear saved data.')) return;
                 characterData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                clearLocalStorage();
-                renderSheet();
+                clearLocalStorage(); renderSheet();
             });
 
-            // ---------- LOAD PROPERTIES.JSON ----------
             async function loadProperties() {
                 try {
                     const response = await fetch('properties.json');
@@ -1415,10 +1274,7 @@
             // ---------- INIT ----------
             buildPalettePicker();
             buildClassSelector();
-
-            const savedTheme = (() => {
-                try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
-            })();
+            const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } })();
             applyTheme(savedTheme && THEMES[savedTheme] ? savedTheme : DEFAULT_THEME);
 
             const saved = loadFromLocalStorage();
