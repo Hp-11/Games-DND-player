@@ -1,52 +1,52 @@
 {
   "name": "Aric Stormwind",
-  "class": "Paladin / Warlock",
+  "class": "Fighter",
   "stats": {
-    "str": 18,
-    "dex": 12,
-    "con": 16,
+    "str": 16,
+    "dex": 13,
+    "con": 15,
     "int": 10,
-    "wis": 14,
-    "cha": 20
+    "wis": 12,
+    "cha": 8
   },
   "hp": {
-    "current": 68,
-    "max": 84
+    "current": 44,
+    "max": 44
   },
   "skills": [
-    { "name": "Athletics", "bonus": 8, "stat": "str" },
+    { "name": "Athletics", "bonus": 5, "stat": "str" },
     { "name": "Acrobatics", "bonus": 1, "stat": "dex" },
     { "name": "Sleight of Hand", "bonus": 1, "stat": "dex" },
     { "name": "Stealth", "bonus": 1, "stat": "dex" },
-    { "name": "Arcana", "bonus": 4, "stat": "int" },
-    { "name": "History", "bonus": 4, "stat": "int" },
-    { "name": "Investigation", "bonus": 4, "stat": "int" },
-    { "name": "Nature", "bonus": 4, "stat": "int" },
-    { "name": "Religion", "bonus": 8, "stat": "int" },
-    { "name": "Animal Handling", "bonus": 2, "stat": "wis" },
-    { "name": "Insight", "bonus": 6, "stat": "wis" },
-    { "name": "Medicine", "bonus": 2, "stat": "wis" },
-    { "name": "Perception", "bonus": 6, "stat": "wis" },
-    { "name": "Survival", "bonus": 2, "stat": "wis" },
-    { "name": "Deception", "bonus": 9, "stat": "cha" },
-    { "name": "Intimidation", "bonus": 9, "stat": "cha" },
-    { "name": "Performance", "bonus": 9, "stat": "cha" },
-    { "name": "Persuasion", "bonus": 9, "stat": "cha" }
+    { "name": "Arcana", "bonus": 0, "stat": "int" },
+    { "name": "History", "bonus": 0, "stat": "int" },
+    { "name": "Investigation", "bonus": 0, "stat": "int" },
+    { "name": "Nature", "bonus": 0, "stat": "int" },
+    { "name": "Religion", "bonus": 0, "stat": "int" },
+    { "name": "Animal Handling", "bonus": 1, "stat": "wis" },
+    { "name": "Insight", "bonus": 1, "stat": "wis" },
+    { "name": "Medicine", "bonus": 1, "stat": "wis" },
+    { "name": "Perception", "bonus": 3, "stat": "wis" },
+    { "name": "Survival", "bonus": 3, "stat": "wis" },
+    { "name": "Deception", "bonus": -1, "stat": "cha" },
+    { "name": "Intimidation", "bonus": 1, "stat": "cha" },
+    { "name": "Performance", "bonus": -1, "stat": "cha" },
+    { "name": "Persuasion", "bonus": -1, "stat": "cha" }
   ],
   "abilities": [
-    { "name": "Divine Smite", "desc": "2d8 radiant" },
-    { "name": "Eldritch Blast", "desc": "1d10 force, 2 beams" },
-    { "name": "Lay on Hands", "desc": "heal 25 HP" },
-    { "name": "Hexblade's Curse", "desc": "1/short rest" }
+    { "name": "Second Wind", "desc": "1d10+5 HP, 1/short rest" },
+    { "name": "Action Surge", "desc": "Extra action, 1/short rest" },
+    { "name": "Fighting Style", "desc": "Dueling (+2 dmg)" },
+    { "name": "Extra Attack", "desc": "2 attacks per action" }
   ],
   "combat": [
     { "name": "Initiative", "desc": "+1" },
-    { "name": "Armor Class", "desc": "18 (plate)" },
+    { "name": "Armor Class", "desc": "18 (chain mail + shield)" },
     { "name": "Speed", "desc": "30 ft." },
-    { "name": "Hit Dice", "desc": "6d10" }
+    { "name": "Hit Dice", "desc": "5d10" }
   ],
   "other": [
-    { "name": "Languages", "desc": "Common, Celestial, Infernal" },
-    { "name": "Proficiencies", "desc": "Martial weapons, all armor" }
+    { "name": "Languages", "desc": "Common, Dwarvish" },
+    { "name": "Proficiencies", "desc": "All armor, shields, simple & martial weapons" }
   ]
 }

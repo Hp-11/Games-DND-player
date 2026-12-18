@@ -7,9 +7,7 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        /* ---------- THEME VARIABLES ---------- */
         :root {
-            /* default: Midnight Blue */
             --bg-gradient-1: #1a1e2b;
             --bg-gradient-2: #2a2f3f;
             --sheet-bg: rgba(255, 255, 255, 0.07);
@@ -81,14 +79,64 @@
             transition: background 0.4s ease, border-color 0.4s ease;
         }
 
+        /* ---------- CLASS SELECTOR ---------- */
+        .class-selector-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--sheet-border);
+        }
+
+        .class-selector-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .class-pill {
+            background: var(--btn-bg);
+            border: 1px solid var(--btn-border);
+            color: var(--btn-text);
+            padding: 0.45rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .class-pill:hover {
+            background: var(--btn-hover-bg);
+            border-color: var(--btn-hover-border);
+            color: var(--text-primary);
+        }
+
+        .class-pill.active {
+            background: var(--primary-hover-bg);
+            border-color: var(--accent-bright);
+            color: var(--accent-bright);
+            box-shadow: 0 0 12px rgba(111, 143, 255, 0.25);
+        }
+
+        .class-pill .emoji { font-size: 1rem; }
+
         .identity {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
             border-bottom: 1px solid var(--sheet-border);
             padding-bottom: 1.5rem;
+            gap: 1rem;
         }
 
         .char-name {
@@ -103,6 +151,7 @@
             cursor: pointer;
             transition: 0.2s;
             text-shadow: 0 0 15px rgba(130, 170, 255, 0.4);
+            word-break: break-word;
         }
 
         .char-name:hover { filter: brightness(1.2); }
@@ -154,6 +203,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 0.5rem;
         }
 
         .card-title span {
@@ -261,6 +311,7 @@
             border-radius: 0.9rem;
             border: 1px solid transparent;
             transition: 0.1s;
+            gap: 0.5rem;
         }
 
         .skill-row:hover { background: var(--skill-hover-bg); border-color: var(--card-border); }
@@ -275,6 +326,7 @@
             border-radius: 40px;
             font-size: 0.8rem;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .ability-list { display: flex; flex-direction: column; gap: 0.6rem; }
@@ -286,10 +338,12 @@
             background: var(--ability-bg);
             border-radius: 1rem;
             padding: 0.7rem 1rem;
+            gap: 0.8rem;
+            flex-wrap: wrap;
         }
 
         .ability-name { font-weight: 500; color: var(--ability-name); }
-        .ability-desc { font-size: 0.8rem; color: var(--ability-desc); cursor: pointer; }
+        .ability-desc { font-size: 0.8rem; color: var(--ability-desc); cursor: pointer; text-align: right; }
 
         .flex-between { display: flex; justify-content: space-between; align-items: center; }
 
@@ -336,7 +390,6 @@
 
         .save-indicator.saved { color: var(--saved-color); }
 
-        /* ---------- PALETTE SWATCHES ---------- */
         .palette-picker {
             display: flex;
             gap: 0.5rem;
@@ -369,21 +422,68 @@
             border: 2px solid rgba(255, 255, 255, 0.8);
         }
 
+        /* ---------- RESPONSIVE ---------- */
         @media (max-width: 1000px) {
-            .grid-main { grid-template-columns: 1fr; gap: 1.2rem; }
-            .identity { flex-direction: column; align-items: start; gap: 0.8rem; }
+            .grid-main {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .identity {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
             .char-name { font-size: 2.4rem; }
+            .char-class { font-size: 1.2rem; }
+            .toolbar { gap: 0.5rem; }
         }
 
         @media (max-width: 600px) {
-            .sheet { padding: 1.5rem 1.2rem; }
+            body { padding: 0.75rem; }
+            .sheet {
+                padding: 1.25rem 1rem 1.5rem;
+                border-radius: 1.5rem;
+            }
+            .char-name { font-size: 1.9rem; }
+            .char-class { font-size: 1rem; padding: 0.3rem 0.9rem; }
             .stats-grid { gap: 0.5rem; }
             .stat-value { font-size: 1.4rem; }
+            .stat-label { font-size: 0.6rem; }
+            .stat-mod { font-size: 0.7rem; padding: 0.1rem 0.45rem; }
+            .card { padding: 1rem 1rem; border-radius: 1.2rem; }
+            .card-title { font-size: 0.75rem; letter-spacing: 1.5px; }
+            .card-title span { display: none; }
+            .skill-row { font-size: 0.82rem; padding: 0.4rem 0.5rem; }
+            .skill-bonus { font-size: 0.75rem; padding: 0.1rem 0.55rem; }
+            .ability-item { padding: 0.6rem 0.8rem; }
+            .ability-name { font-size: 0.85rem; }
+            .ability-desc { font-size: 0.75rem; }
+            .toolbar { justify-content: center; }
+            .btn { padding: 0.45rem 0.9rem; font-size: 0.75rem; }
+            .save-indicator { margin-left: 0; width: 100%; text-align: center; }
+            .palette-picker { margin-left: 0; }
+            .class-pill { font-size: 0.72rem; padding: 0.35rem 0.8rem; }
+            .class-pill .emoji { font-size: 0.9rem; }
+            .class-selector-label { font-size: 0.65rem; width: 100%; margin-bottom: 0.2rem; }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+            .stat-item { padding: 0.5rem 0.1rem; }
+            .stat-value { font-size: 1.2rem; }
+            .char-name { font-size: 1.6rem; }
+            .class-pill { font-size: 0.65rem; padding: 0.3rem 0.7rem; }
         }
     </style>
 </head>
 <body>
     <div class="sheet" id="sheet">
+        <!-- CLASS SELECTOR -->
+        <div class="class-selector-bar" id="classSelectorBar">
+            <span class="class-selector-label">Choose Class:</span>
+            <!-- pills injected via JS -->
+        </div>
+
         <div class="identity">
             <div class="char-name" id="charName" title="Click to edit name">Character</div>
             <div class="char-class" id="charClass" title="Click to edit class">Adventurer</div>
@@ -443,9 +543,7 @@
             <button class="btn danger" id="clearSavedBtn">🗑 Clear Saved Data</button>
             <button class="btn danger" id="resetAllBtn">↺ Reset to Default</button>
 
-            <div class="palette-picker" id="palettePicker" title="Change color palette">
-                <!-- swatches injected via JS -->
-            </div>
+            <div class="palette-picker" id="palettePicker" title="Change color palette"></div>
 
             <span class="save-indicator" id="saveIndicator"></span>
         </div>
@@ -462,216 +560,891 @@
                     label: 'Midnight Blue',
                     swatch: 'linear-gradient(135deg, #1a1e2b, #6f8fff)',
                     vars: {
-                        '--bg-gradient-1': '#1a1e2b',
-                        '--bg-gradient-2': '#2a2f3f',
-                        '--sheet-bg': 'rgba(255, 255, 255, 0.07)',
-                        '--sheet-border': 'rgba(255, 255, 255, 0.1)',
-                        '--sheet-shadow': 'rgba(0, 0, 0, 0.6)',
-                        '--card-bg': 'rgba(30, 36, 50, 0.7)',
-                        '--card-border': 'rgba(255, 255, 255, 0.08)',
-                        '--card-hover-border': 'rgba(160, 190, 255, 0.3)',
-                        '--text-primary': '#eef2f8',
-                        '--text-secondary': '#b0c2e0',
-                        '--text-muted': '#8d9fc7',
-                        '--text-dim': '#6c7b9b',
-                        '--accent': '#b9c8ff',
-                        '--accent-bright': '#aac3ff',
-                        '--accent-glow': '#6f8fff',
-                        '--stat-bg': 'rgba(0, 0, 0, 0.3)',
-                        '--stat-value': '#dbe6ff',
-                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.3)',
-                        '--stat-mod-text': '#a9b8dd',
-                        '--hp-bg': 'rgba(0, 0, 0, 0.5)',
-                        '--hp-fill-1': '#e34f4f',
-                        '--hp-fill-2': '#ff8a5c',
-                        '--hp-current': '#ff9f9f',
-                        '--hp-max': '#b3c7ff',
-                        '--skill-bg': 'rgba(0, 0, 0, 0.2)',
-                        '--skill-hover-bg': 'rgba(255, 255, 255, 0.05)',
-                        '--skill-name': '#cfdcf0',
-                        '--skill-bonus-bg': 'rgba(45, 70, 130, 0.6)',
-                        '--skill-bonus-text': '#9db6ff',
-                        '--ability-bg': 'rgba(0, 0, 0, 0.2)',
-                        '--ability-name': '#b7c8ea',
-                        '--ability-desc': '#96a8cc',
-                        '--btn-bg': 'rgba(255, 255, 255, 0.08)',
-                        '--btn-border': 'rgba(255, 255, 255, 0.15)',
-                        '--btn-text': '#b7c8ea',
-                        '--btn-hover-bg': 'rgba(255, 255, 255, 0.18)',
-                        '--btn-hover-border': 'rgba(200, 220, 255, 0.5)',
-                        '--danger-border': 'rgba(255, 120, 120, 0.3)',
-                        '--danger-text': '#ffb0b0',
-                        '--danger-hover-bg': 'rgba(255, 80, 80, 0.15)',
-                        '--primary-border': 'rgba(130, 170, 255, 0.4)',
-                        '--primary-text': '#b9c8ff',
-                        '--primary-hover-bg': 'rgba(130, 170, 255, 0.15)',
-                        '--saved-color': '#7fdf7f'
+                        '--bg-gradient-1': '#1a1e2b', '--bg-gradient-2': '#2a2f3f',
+                        '--sheet-bg': 'rgba(255, 255, 255, 0.07)', '--sheet-border': 'rgba(255, 255, 255, 0.1)',
+                        '--sheet-shadow': 'rgba(0, 0, 0, 0.6)', '--card-bg': 'rgba(30, 36, 50, 0.7)',
+                        '--card-border': 'rgba(255, 255, 255, 0.08)', '--card-hover-border': 'rgba(160, 190, 255, 0.3)',
+                        '--text-primary': '#eef2f8', '--text-secondary': '#b0c2e0', '--text-muted': '#8d9fc7',
+                        '--text-dim': '#6c7b9b', '--accent': '#b9c8ff', '--accent-bright': '#aac3ff',
+                        '--accent-glow': '#6f8fff', '--stat-bg': 'rgba(0, 0, 0, 0.3)', '--stat-value': '#dbe6ff',
+                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.3)', '--stat-mod-text': '#a9b8dd',
+                        '--hp-bg': 'rgba(0, 0, 0, 0.5)', '--hp-fill-1': '#e34f4f', '--hp-fill-2': '#ff8a5c',
+                        '--hp-current': '#ff9f9f', '--hp-max': '#b3c7ff', '--skill-bg': 'rgba(0, 0, 0, 0.2)',
+                        '--skill-hover-bg': 'rgba(255, 255, 255, 0.05)', '--skill-name': '#cfdcf0',
+                        '--skill-bonus-bg': 'rgba(45, 70, 130, 0.6)', '--skill-bonus-text': '#9db6ff',
+                        '--ability-bg': 'rgba(0, 0, 0, 0.2)', '--ability-name': '#b7c8ea', '--ability-desc': '#96a8cc',
+                        '--btn-bg': 'rgba(255, 255, 255, 0.08)', '--btn-border': 'rgba(255, 255, 255, 0.15)',
+                        '--btn-text': '#b7c8ea', '--btn-hover-bg': 'rgba(255, 255, 255, 0.18)',
+                        '--btn-hover-border': 'rgba(200, 220, 255, 0.5)', '--danger-border': 'rgba(255, 120, 120, 0.3)',
+                        '--danger-text': '#ffb0b0', '--danger-hover-bg': 'rgba(255, 80, 80, 0.15)',
+                        '--primary-border': 'rgba(130, 170, 255, 0.4)', '--primary-text': '#b9c8ff',
+                        '--primary-hover-bg': 'rgba(130, 170, 255, 0.15)', '--saved-color': '#7fdf7f'
                     }
                 },
                 ember: {
                     label: 'Ember Forge',
                     swatch: 'linear-gradient(135deg, #2b1510, #ff6b35)',
                     vars: {
-                        '--bg-gradient-1': '#1e0f0a',
-                        '--bg-gradient-2': '#3a1c12',
-                        '--sheet-bg': 'rgba(255, 200, 150, 0.06)',
-                        '--sheet-border': 'rgba(255, 180, 120, 0.15)',
-                        '--sheet-shadow': 'rgba(0, 0, 0, 0.7)',
-                        '--card-bg': 'rgba(45, 25, 18, 0.75)',
-                        '--card-border': 'rgba(255, 160, 100, 0.1)',
-                        '--card-hover-border': 'rgba(255, 140, 70, 0.4)',
-                        '--text-primary': '#fff1e6',
-                        '--text-secondary': '#ffc9a8',
-                        '--text-muted': '#e0956b',
-                        '--text-dim': '#a86a48',
-                        '--accent': '#ffb27d',
-                        '--accent-bright': '#ffc49e',
-                        '--accent-glow': '#ff6b35',
-                        '--stat-bg': 'rgba(0, 0, 0, 0.35)',
-                        '--stat-value': '#ffd9bf',
-                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.35)',
-                        '--stat-mod-text': '#e8a87c',
-                        '--hp-bg': 'rgba(0, 0, 0, 0.55)',
-                        '--hp-fill-1': '#ff4d3d',
-                        '--hp-fill-2': '#ffb347',
-                        '--hp-current': '#ff8a6b',
-                        '--hp-max': '#ffc9a8',
-                        '--skill-bg': 'rgba(0, 0, 0, 0.25)',
-                        '--skill-hover-bg': 'rgba(255, 200, 150, 0.08)',
-                        '--skill-name': '#ffe0cc',
-                        '--skill-bonus-bg': 'rgba(180, 70, 20, 0.55)',
-                        '--skill-bonus-text': '#ffb27d',
-                        '--ability-bg': 'rgba(0, 0, 0, 0.25)',
-                        '--ability-name': '#ffc9a8',
-                        '--ability-desc': '#d9a07a',
-                        '--btn-bg': 'rgba(255, 200, 150, 0.08)',
-                        '--btn-border': 'rgba(255, 180, 120, 0.2)',
-                        '--btn-text': '#ffc9a8',
-                        '--btn-hover-bg': 'rgba(255, 200, 150, 0.18)',
-                        '--btn-hover-border': 'rgba(255, 160, 100, 0.5)',
-                        '--danger-border': 'rgba(255, 90, 70, 0.4)',
-                        '--danger-text': '#ff9a8a',
-                        '--danger-hover-bg': 'rgba(255, 80, 60, 0.18)',
-                        '--primary-border': 'rgba(255, 160, 100, 0.5)',
-                        '--primary-text': '#ffb27d',
-                        '--primary-hover-bg': 'rgba(255, 140, 70, 0.18)',
-                        '--saved-color': '#a6e3a1'
+                        '--bg-gradient-1': '#1e0f0a', '--bg-gradient-2': '#3a1c12',
+                        '--sheet-bg': 'rgba(255, 200, 150, 0.06)', '--sheet-border': 'rgba(255, 180, 120, 0.15)',
+                        '--sheet-shadow': 'rgba(0, 0, 0, 0.7)', '--card-bg': 'rgba(45, 25, 18, 0.75)',
+                        '--card-border': 'rgba(255, 160, 100, 0.1)', '--card-hover-border': 'rgba(255, 140, 70, 0.4)',
+                        '--text-primary': '#fff1e6', '--text-secondary': '#ffc9a8', '--text-muted': '#e0956b',
+                        '--text-dim': '#a86a48', '--accent': '#ffb27d', '--accent-bright': '#ffc49e',
+                        '--accent-glow': '#ff6b35', '--stat-bg': 'rgba(0, 0, 0, 0.35)', '--stat-value': '#ffd9bf',
+                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.35)', '--stat-mod-text': '#e8a87c',
+                        '--hp-bg': 'rgba(0, 0, 0, 0.55)', '--hp-fill-1': '#ff4d3d', '--hp-fill-2': '#ffb347',
+                        '--hp-current': '#ff8a6b', '--hp-max': '#ffc9a8', '--skill-bg': 'rgba(0, 0, 0, 0.25)',
+                        '--skill-hover-bg': 'rgba(255, 200, 150, 0.08)', '--skill-name': '#ffe0cc',
+                        '--skill-bonus-bg': 'rgba(180, 70, 20, 0.55)', '--skill-bonus-text': '#ffb27d',
+                        '--ability-bg': 'rgba(0, 0, 0, 0.25)', '--ability-name': '#ffc9a8', '--ability-desc': '#d9a07a',
+                        '--btn-bg': 'rgba(255, 200, 150, 0.08)', '--btn-border': 'rgba(255, 180, 120, 0.2)',
+                        '--btn-text': '#ffc9a8', '--btn-hover-bg': 'rgba(255, 200, 150, 0.18)',
+                        '--btn-hover-border': 'rgba(255, 160, 100, 0.5)', '--danger-border': 'rgba(255, 90, 70, 0.4)',
+                        '--danger-text': '#ff9a8a', '--danger-hover-bg': 'rgba(255, 80, 60, 0.18)',
+                        '--primary-border': 'rgba(255, 160, 100, 0.5)', '--primary-text': '#ffb27d',
+                        '--primary-hover-bg': 'rgba(255, 140, 70, 0.18)', '--saved-color': '#a6e3a1'
                     }
                 },
                 forest: {
                     label: 'Emerald Grove',
                     swatch: 'linear-gradient(135deg, #0d1f17, #34d399)',
                     vars: {
-                        '--bg-gradient-1': '#0a1712',
-                        '--bg-gradient-2': '#16302a',
-                        '--sheet-bg': 'rgba(200, 255, 230, 0.06)',
-                        '--sheet-border': 'rgba(160, 255, 210, 0.12)',
-                        '--sheet-shadow': 'rgba(0, 0, 0, 0.7)',
-                        '--card-bg': 'rgba(20, 45, 38, 0.75)',
-                        '--card-border': 'rgba(160, 255, 210, 0.08)',
-                        '--card-hover-border': 'rgba(80, 220, 160, 0.35)',
-                        '--text-primary': '#eafff4',
-                        '--text-secondary': '#b0e6cf',
-                        '--text-muted': '#7cc9a8',
-                        '--text-dim': '#4f8a72',
-                        '--accent': '#8ff0c4',
-                        '--accent-bright': '#a8ffd6',
-                        '--accent-glow': '#34d399',
-                        '--stat-bg': 'rgba(0, 0, 0, 0.3)',
-                        '--stat-value': '#d4ffec',
-                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.3)',
-                        '--stat-mod-text': '#9ed9bd',
-                        '--hp-bg': 'rgba(0, 0, 0, 0.5)',
-                        '--hp-fill-1': '#e34f4f',
-                        '--hp-fill-2': '#ffa65c',
-                        '--hp-current': '#ffb0a0',
-                        '--hp-max': '#a8ffd6',
-                        '--skill-bg': 'rgba(0, 0, 0, 0.2)',
-                        '--skill-hover-bg': 'rgba(160, 255, 210, 0.06)',
-                        '--skill-name': '#c9f5e0',
-                        '--skill-bonus-bg': 'rgba(30, 110, 80, 0.6)',
-                        '--skill-bonus-text': '#8ff0c4',
-                        '--ability-bg': 'rgba(0, 0, 0, 0.2)',
-                        '--ability-name': '#b0e6cf',
-                        '--ability-desc': '#88bfa5',
-                        '--btn-bg': 'rgba(200, 255, 230, 0.07)',
-                        '--btn-border': 'rgba(160, 255, 210, 0.16)',
-                        '--btn-text': '#b0e6cf',
-                        '--btn-hover-bg': 'rgba(200, 255, 230, 0.16)',
-                        '--btn-hover-border': 'rgba(140, 240, 200, 0.5)',
-                        '--danger-border': 'rgba(255, 120, 120, 0.35)',
-                        '--danger-text': '#ffb0b0',
-                        '--danger-hover-bg': 'rgba(255, 80, 80, 0.15)',
-                        '--primary-border': 'rgba(100, 230, 180, 0.45)',
-                        '--primary-text': '#8ff0c4',
-                        '--primary-hover-bg': 'rgba(80, 220, 160, 0.16)',
-                        '--saved-color': '#a6e3a1'
+                        '--bg-gradient-1': '#0a1712', '--bg-gradient-2': '#16302a',
+                        '--sheet-bg': 'rgba(200, 255, 230, 0.06)', '--sheet-border': 'rgba(160, 255, 210, 0.12)',
+                        '--sheet-shadow': 'rgba(0, 0, 0, 0.7)', '--card-bg': 'rgba(20, 45, 38, 0.75)',
+                        '--card-border': 'rgba(160, 255, 210, 0.08)', '--card-hover-border': 'rgba(80, 220, 160, 0.35)',
+                        '--text-primary': '#eafff4', '--text-secondary': '#b0e6cf', '--text-muted': '#7cc9a8',
+                        '--text-dim': '#4f8a72', '--accent': '#8ff0c4', '--accent-bright': '#a8ffd6',
+                        '--accent-glow': '#34d399', '--stat-bg': 'rgba(0, 0, 0, 0.3)', '--stat-value': '#d4ffec',
+                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.3)', '--stat-mod-text': '#9ed9bd',
+                        '--hp-bg': 'rgba(0, 0, 0, 0.5)', '--hp-fill-1': '#e34f4f', '--hp-fill-2': '#ffa65c',
+                        '--hp-current': '#ffb0a0', '--hp-max': '#a8ffd6', '--skill-bg': 'rgba(0, 0, 0, 0.2)',
+                        '--skill-hover-bg': 'rgba(160, 255, 210, 0.06)', '--skill-name': '#c9f5e0',
+                        '--skill-bonus-bg': 'rgba(30, 110, 80, 0.6)', '--skill-bonus-text': '#8ff0c4',
+                        '--ability-bg': 'rgba(0, 0, 0, 0.2)', '--ability-name': '#b0e6cf', '--ability-desc': '#88bfa5',
+                        '--btn-bg': 'rgba(200, 255, 230, 0.07)', '--btn-border': 'rgba(160, 255, 210, 0.16)',
+                        '--btn-text': '#b0e6cf', '--btn-hover-bg': 'rgba(200, 255, 230, 0.16)',
+                        '--btn-hover-border': 'rgba(140, 240, 200, 0.5)', '--danger-border': 'rgba(255, 120, 120, 0.35)',
+                        '--danger-text': '#ffb0b0', '--danger-hover-bg': 'rgba(255, 80, 80, 0.15)',
+                        '--primary-border': 'rgba(100, 230, 180, 0.45)', '--primary-text': '#8ff0c4',
+                        '--primary-hover-bg': 'rgba(80, 220, 160, 0.16)', '--saved-color': '#a6e3a1'
                     }
                 },
                 royal: {
                     label: 'Royal Amethyst',
                     swatch: 'linear-gradient(135deg, #1f0d2b, #c084fc)',
                     vars: {
-                        '--bg-gradient-1': '#170a20',
-                        '--bg-gradient-2': '#2e1a42',
-                        '--sheet-bg': 'rgba(220, 190, 255, 0.06)',
-                        '--sheet-border': 'rgba(200, 160, 255, 0.13)',
-                        '--sheet-shadow': 'rgba(0, 0, 0, 0.7)',
-                        '--card-bg': 'rgba(38, 22, 55, 0.75)',
-                        '--card-border': 'rgba(200, 160, 255, 0.08)',
-                        '--card-hover-border': 'rgba(190, 130, 250, 0.35)',
-                        '--text-primary': '#f6ecff',
-                        '--text-secondary': '#d4b8f0',
-                        '--text-muted': '#a98fd4',
-                        '--text-dim': '#7a5fa3',
-                        '--accent': '#d0a8ff',
-                        '--accent-bright': '#e0c4ff',
-                        '--accent-glow': '#c084fc',
-                        '--stat-bg': 'rgba(0, 0, 0, 0.32)',
-                        '--stat-value': '#e8d4ff',
-                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.32)',
-                        '--stat-mod-text': '#c4a8e6',
-                        '--hp-bg': 'rgba(0, 0, 0, 0.52)',
-                        '--hp-fill-1': '#e34f8a',
-                        '--hp-fill-2': '#ff8ad0',
-                        '--hp-current': '#ff9fd0',
-                        '--hp-max': '#d4b8f0',
-                        '--skill-bg': 'rgba(0, 0, 0, 0.2)',
-                        '--skill-hover-bg': 'rgba(200, 160, 255, 0.06)',
-                        '--skill-name': '#e8d4ff',
-                        '--skill-bonus-bg': 'rgba(90, 40, 140, 0.6)',
-                        '--skill-bonus-text': '#d0a8ff',
-                        '--ability-bg': 'rgba(0, 0, 0, 0.2)',
-                        '--ability-name': '#d4b8f0',
-                        '--ability-desc': '#b59ad9',
-                        '--btn-bg': 'rgba(220, 190, 255, 0.07)',
-                        '--btn-border': 'rgba(200, 160, 255, 0.17)',
-                        '--btn-text': '#d4b8f0',
-                        '--btn-hover-bg': 'rgba(220, 190, 255, 0.16)',
-                        '--btn-hover-border': 'rgba(200, 150, 255, 0.5)',
-                        '--danger-border': 'rgba(255, 100, 140, 0.35)',
-                        '--danger-text': '#ffb0c4',
-                        '--danger-hover-bg': 'rgba(255, 80, 120, 0.15)',
-                        '--primary-border': 'rgba(190, 130, 250, 0.45)',
-                        '--primary-text': '#d0a8ff',
-                        '--primary-hover-bg': 'rgba(190, 130, 250, 0.16)',
-                        '--saved-color': '#a6e3a1'
+                        '--bg-gradient-1': '#170a20', '--bg-gradient-2': '#2e1a42',
+                        '--sheet-bg': 'rgba(220, 190, 255, 0.06)', '--sheet-border': 'rgba(200, 160, 255, 0.13)',
+                        '--sheet-shadow': 'rgba(0, 0, 0, 0.7)', '--card-bg': 'rgba(38, 22, 55, 0.75)',
+                        '--card-border': 'rgba(200, 160, 255, 0.08)', '--card-hover-border': 'rgba(190, 130, 250, 0.35)',
+                        '--text-primary': '#f6ecff', '--text-secondary': '#d4b8f0', '--text-muted': '#a98fd4',
+                        '--text-dim': '#7a5fa3', '--accent': '#d0a8ff', '--accent-bright': '#e0c4ff',
+                        '--accent-glow': '#c084fc', '--stat-bg': 'rgba(0, 0, 0, 0.32)', '--stat-value': '#e8d4ff',
+                        '--stat-mod-bg': 'rgba(0, 0, 0, 0.32)', '--stat-mod-text': '#c4a8e6',
+                        '--hp-bg': 'rgba(0, 0, 0, 0.52)', '--hp-fill-1': '#e34f8a', '--hp-fill-2': '#ff8ad0',
+                        '--hp-current': '#ff9fd0', '--hp-max': '#d4b8f0', '--skill-bg': 'rgba(0, 0, 0, 0.2)',
+                        '--skill-hover-bg': 'rgba(200, 160, 255, 0.06)', '--skill-name': '#e8d4ff',
+                        '--skill-bonus-bg': 'rgba(90, 40, 140, 0.6)', '--skill-bonus-text': '#d0a8ff',
+                        '--ability-bg': 'rgba(0, 0, 0, 0.2)', '--ability-name': '#d4b8f0', '--ability-desc': '#b59ad9',
+                        '--btn-bg': 'rgba(220, 190, 255, 0.07)', '--btn-border': 'rgba(200, 160, 255, 0.17)',
+                        '--btn-text': '#d4b8f0', '--btn-hover-bg': 'rgba(220, 190, 255, 0.16)',
+                        '--btn-hover-border': 'rgba(200, 150, 255, 0.5)', '--danger-border': 'rgba(255, 100, 140, 0.35)',
+                        '--danger-text': '#ffb0c4', '--danger-hover-bg': 'rgba(255, 80, 120, 0.15)',
+                        '--primary-border': 'rgba(190, 130, 250, 0.45)', '--primary-text': '#d0a8ff',
+                        '--primary-hover-bg': 'rgba(190, 130, 250, 0.16)', '--saved-color': '#a6e3a1'
                     }
                 },
                 parchment: {
                     label: 'Parchment',
                     swatch: 'linear-gradient(135deg, #e8dcc0, #8b5e3c)',
                     vars: {
-                        '--bg-gradient-1': '#d9c9a8',
-                        '--bg-gradient-2': '#c4b08a',
-                        '--sheet-bg': 'rgba(255, 250, 235, 0.75)',
-                        '--sheet-border': 'rgba(120, 90, 60, 0.2)',
-                        '--sheet-shadow': 'rgba(60, 40, 20, 0.4)',
-                        '--card-bg': 'rgba(255, 248, 230, 0.8)',
-                        '--card-border': 'rgba(140, 100, 70, 0.15)',
-                        '--card-hover-border': 'rgba(139, 94, 60, 0.45)',
-                        '--text-primary': '#2b1d0f',
-                        '--text-secondary': '#5a3e28',
-                        '--text-muted': '#7a5a3a',
-                        '--text-dim': '#9a7a5a',
-                        '--accent': '#6b4226',
+                        '--bg-gradient-1': '#d9c9a8', '--bg-gradient-2': '#c4b08a',
+                        '--sheet-bg': 'rgba(255, 250, 235, 0.75)', '--sheet-border': 'rgba(120, 90, 60, 0.2)',
+                        '--sheet-shadow': 'rgba(60, 40, 20, 0.4)', '--card-bg': 'rgba(255, 248, 230, 0.8)',
+                        '--card-border': 'rgba(140, 100, 70, 0.15)', '--card-hover-border': 'rgba(139, 94, 60, 0.45)',
+                        '--text-primary': '#2b1d0f', '--text-secondary': '#5a3e28', '--text-muted': '#7a5a3a',
+                        '--text-dim': '#9a7a5a', '--accent': '#6b4226', '--accent-bright': '#8b5e3c',
+                        '--accent-glow': '#c0854a', '--stat-bg': 'rgba(200, 180, 150, 0.35)', '--stat-value': '#2b1d0f',
+                        '--stat-mod-bg': 'rgba(200, 180, 150, 0.4)', '--stat-mod-text': '#5a3e28',
+                        '--hp-bg': 'rgba(200, 180, 150, 0.5)', '--hp-fill-1': '#c0392b', '--hp-fill-2': '#e67e22',
+                        '--hp-current': '#a93226', '--hp-max': '#6b4226', '--skill-bg': 'rgba(200, 180, 150, 0.25)',
+                        '--skill-hover-bg': 'rgba(200, 180, 150, 0.45)', '--skill-name': '#3a2a1a',
+                        '--skill-bonus-bg': 'rgba(139, 94, 60, 0.25)', '--skill-bonus-text': '#5a3e28',
+                        '--ability-bg': 'rgba(200, 180, 150, 0.25)', '--ability-name': '#3a2a1a', '--ability-desc': '#5a3e28',
+                        '--btn-bg': 'rgba(200, 180, 150, 0.35)', '--btn-border': 'rgba(120, 90, 60, 0.3)',
+                        '--btn-text': '#4a3020', '--btn-hover-bg': 'rgba(200, 180, 150, 0.55)',
+                        '--btn-hover-border': 'rgba(120, 90, 60, 0.55)', '--danger-border': 'rgba(180, 60, 40, 0.4)',
+                        '--danger-text': '#a93226', '--danger-hover-bg': 'rgba(180, 60, 40, 0.15)',
+                        '--primary-border': 'rgba(139, 94, 60, 0.5)', '--primary-text': '#6b4226',
+                        '--primary-hover-bg': 'rgba(139, 94, 60, 0.18)', '--saved-color': '#2e7d32'
+                    }
+                }
+            };
+
+            // ---------- CLASS PRESETS (5 classes) ----------
+            const CLASS_PRESETS = {
+                fighter: {
+                    label: 'Fighter',
+                    emoji: '⚔️',
+                    data: {
+                        name: "Aric Stormwind",
+                        class: "Fighter",
+                        stats: { str: 16, dex: 13, con: 15, int: 10, wis: 12, cha: 8 },
+                        hp: { current: 44, max: 44 },
+                        skills: [
+                            { name: "Athletics", bonus: 5, stat: "str" },
+                            { name: "Acrobatics", bonus: 1, stat: "dex" },
+                            { name: "Sleight of Hand", bonus: 1, stat: "dex" },
+                            { name: "Stealth", bonus: 1, stat: "dex" },
+                            { name: "Arcana", bonus: 0, stat: "int" },
+                            { name: "History", bonus: 0, stat: "int" },
+                            { name: "Investigation", bonus: 0, stat: "int" },
+                            { name: "Nature", bonus: 0, stat: "int" },
+                            { name: "Religion", bonus: 0, stat: "int" },
+                            { name: "Animal Handling", bonus: 1, stat: "wis" },
+                            { name: "Insight", bonus: 1, stat: "wis" },
+                            { name: "Medicine", bonus: 1, stat: "wis" },
+                            { name: "Perception", bonus: 3, stat: "wis" },
+                            { name: "Survival", bonus: 3, stat: "wis" },
+                            { name: "Deception", bonus: -1, stat: "cha" },
+                            { name: "Intimidation", bonus: 1, stat: "cha" },
+                            { name: "Performance", bonus: -1, stat: "cha" },
+                            { name: "Persuasion", bonus: -1, stat: "cha" }
+                        ],
+                        abilities: [
+                            { name: "Second Wind", desc: "1d10+5 HP, 1/short rest" },
+                            { name: "Action Surge", desc: "Extra action, 1/short rest" },
+                            { name: "Fighting Style", desc: "Dueling (+2 dmg)" },
+                            { name: "Extra Attack", desc: "2 attacks per action" }
+                        ],
+                        combat: [
+                            { name: "Initiative", desc: "+1" },
+                            { name: "Armor Class", desc: "18 (chain mail + shield)" },
+                            { name: "Speed", desc: "30 ft." },
+                            { name: "Hit Dice", desc: "5d10" }
+                        ],
+                        other: [
+                            { name: "Languages", desc: "Common, Dwarvish" },
+                            { name: "Proficiencies", desc: "All armor, shields, simple & martial weapons" }
+                        ]
+                    }
+                },
+                wizard: {
+                    label: 'Wizard',
+                    emoji: '🧙',
+                    data: {
+                        name: "Lyra Moonwhisper",
+                        class: "Wizard",
+                        stats: { str: 8, dex: 14, con: 12, int: 18, wis: 13, cha: 10 },
+                        hp: { current: 27, max: 27 },
+                        skills: [
+                            { name: "Athletics", bonus: -1, stat: "str" },
+                            { name: "Acrobatics", bonus: 2, stat: "dex" },
+                            { name: "Sleight of Hand", bonus: 2, stat: "dex" },
+                            { name: "Stealth", bonus: 2, stat: "dex" },
+                            { name: "Arcana", bonus: 7, stat: "int" },
+                            { name: "History", bonus: 7, stat: "int" },
+                            { name: "Investigation", bonus: 7, stat: "int" },
+                            { name: "Nature", bonus: 4, stat: "int" },
+                            { name: "Religion", bonus: 4, stat: "int" },
+                            { name: "Animal Handling", bonus: 1, stat: "wis" },
+                            { name: "Insight", bonus: 4, stat: "wis" },
+                            { name: "Medicine", bonus: 1, stat: "wis" },
+                            { name: "Perception", bonus: 1, stat: "wis" },
+                            { name: "Survival", bonus: 1, stat: "wis" },
+                            { name: "Deception", bonus: 0, stat: "cha" },
+                            { name: "Intimidation", bonus: 0, stat: "cha" },
+                            { name: "Performance", bonus: 0, stat: "cha" },
+                            { name: "Persuasion", bonus: 0, stat: "cha" }
+                        ],
+                        abilities: [
+                            { name: "Arcane Recovery", desc: "Recover spell slots 1/day" },
+                            { name: "Spellcasting", desc: "INT-based, DC 15" },
+                            { name: "Fireball", desc: "8d6 fire, 20 ft radius" },
+                            { name: "Mage Armor", desc: "AC 13 + DEX" }
+                        ],
+                        combat: [
+                            { name: "Initiative", desc: "+2" },
+                            { name: "Armor Class", desc: "15 (mage armor)" },
+                            { name: "Speed", desc: "30 ft." },
+                            { name: "Hit Dice", desc: "5d6" }
+                        ],
+                        other: [
+                            { name: "Languages", desc: "Common, Elvish, Draconic" },
+                            { name: "Proficiencies", desc: "Daggers, darts, slings, staves" }
+                        ]
+                    }
+                },
+                rogue: {
+                    label: 'Rogue',
+                    emoji: '🗡️',
+                    data: {
+                        name: "Vex Shadowstep",
+                        class: "Rogue",
+                        stats: { str: 10, dex: 18, con: 14, int: 12, wis: 13, cha: 14 },
+                        hp: { current: 33, max: 33 },
+                        skills: [
+                            { name: "Athletics", bonus: 0, stat: "str" },
+                            { name: "Acrobatics", bonus: 7, stat: "dex" },
+                            { name: "Sleight of Hand", bonus: 7, stat: "dex" },
+                            { name: "Stealth", bonus: 10, stat: "dex" },
+                            { name: "Arcana", bonus: 1, stat: "int" },
+                            { name: "History", bonus: 1, stat: "int" },
+                            { name: "Investigation", bonus: 4, stat: "int" },
+                            { name: "Nature", bonus: 1, stat: "int" },
+                            { name: "Religion", bonus: 1, stat: "int" },
+                            { name: "Animal Handling", bonus: 1, stat: "wis" },
+                            { name: "Insight", bonus: 4, stat: "wis" },
+                            { name: "Medicine", bonus: 1, stat: "wis" },
+                            { name: "Perception", bonus: 4, stat: "wis" },
+                            { name: "Survival", bonus: 1, stat: "wis" },
+                            { name: "Deception", bonus: 5, stat: "cha" },
+                            { name: "Intimidation", bonus: 2, stat: "cha" },
+                            { name: "Performance", bonus: 2, stat: "cha" },
+                            { name: "Persuasion", bonus: 5, stat: "cha" }
+                        ],
+                        abilities: [
+                            { name: "Sneak Attack", desc: "3d6 extra damage" },
+                            { name: "Cunning Action", desc: "Bonus action Dash/Disengage/Hide" },
+                            { name: "Evasion", desc: "Half damage on failed DEX save" },
+                            { name: "Uncanny Dodge", desc: "Halve attack damage" }
+                        ],
+                        combat: [
+                            { name: "Initiative", desc: "+4" },
+                            { name: "Armor Class", desc: "15 (studded leather)" },
+                            { name: "Speed", desc: "30 ft." },
+                            { name: "Hit Dice", desc: "5d8" }
+                        ],
+                        other: [
+                            { name: "Languages", desc: "Common, Thieves' Cant" },
+                            { name: "Proficiencies", desc: "Simple weapons, hand crossbows, rapiers" }
+                        ]
+                    }
+                },
+                cleric: {
+                    label: 'Cleric',
+                    emoji: '✨',
+                    data: {
+                        name: "Brother Aldric",
+                        class: "Cleric",
+                        stats: { str: 14, dex: 10, con: 14, int: 11, wis: 18, cha: 12 },
+                        hp: { current: 38, max: 38 },
+                        skills: [
+                            { name: "Athletics", bonus: 2, stat: "str" },
+                            { name: "Acrobatics", bonus: 0, stat: "dex" },
+                            { name: "Sleight of Hand", bonus: 0, stat: "dex" },
+                            { name: "Stealth", bonus: 0, stat: "dex" },
+                            { name: "Arcana", bonus: 3, stat: "int" },
+                            { name: "History", bonus: 3, stat: "int" },
+                            { name: "Investigation", bonus: 0, stat: "int" },
+                            { name: "Nature", bonus: 0, stat: "int" },
+                            { name: "Religion", bonus: 7, stat: "int" },
+                            { name: "Animal Handling", bonus: 4, stat: "wis" },
+                            { name: "Insight", bonus: 7, stat: "wis" },
+                            { name: "Medicine", bonus: 7, stat: "wis" },
+                            { name: "Perception", bonus: 4, stat: "wis" },
+                            { name: "Survival", bonus: 4, stat: "wis" },
+                            { name: "Deception", bonus: 1, stat: "cha" },
+                            { name: "Intimidation", bonus: 1, stat: "cha" },
+                            { name: "Performance", bonus: 1, stat: "cha" },
+                            { name: "Persuasion", bonus: 4, stat: "cha" }
+                        ],
+                        abilities: [
+                            { name: "Channel Divinity", desc: "Turn Undead, 2/short rest" },
+                            { name: "Divine Domain", desc: "Life Domain" },
+                            { name: "Spellcasting", desc: "WIS-based, DC 15" },
+                            { name: "Cure Wounds", desc: "2d8+4 healing" }
+                        ],
+                        combat: [
+                            { name: "Initiative", desc: "+0" },
+                            { name: "Armor Class", desc: "18 (chain mail + shield)" },
+                            { name: "Speed", desc: "30 ft." },
+                            { name: "Hit Dice", desc: "5d8" }
+                        ],
+                        other: [
+                            { name: "Languages", desc: "Common, Celestial" },
+                            { name: "Proficiencies", desc: "Light/medium armor, shields, simple weapons" }
+                        ]
+                    }
+                },
+                ranger: {
+                    label: 'Ranger',
+                    emoji: '🏹',
+                    data: {
+                        name: "Kaelen Thornwood",
+                        class: "Ranger",
+                        stats: { str: 12, dex: 18, con: 14, int: 10, wis: 16, cha: 8 },
+                        hp: { current: 40, max: 40 },
+                        skills: [
+                            { name: "Athletics", bonus: 4, stat: "str" },
+                            { name: "Acrobatics", bonus: 4, stat: "dex" },
+                            { name: "Sleight of Hand", bonus: 4, stat: "dex" },
+                            { name: "Stealth", bonus: 7, stat: "dex" },
+                            { name: "Arcana", bonus: 0, stat: "int" },
+                            { name: "History", bonus: 0, stat: "int" },
+                            { name: "Investigation", bonus: 3, stat: "int" },
+                            { name: "Nature", bonus: 3, stat: "int" },
+                            { name: "Religion", bonus: 0, stat: "int" },
+                            { name: "Animal Handling", bonus: 6, stat: "wis" },
+                            { name: "Insight", bonus: 3, stat: "wis" },
+                            { name: "Medicine", bonus: 3, stat: "wis" },
+                            { name: "Perception", bonus: 6, stat: "wis" },
+                            { name: "Survival", bonus: 6, stat: "wis" },
+                            { name: "Deception", bonus: -1, stat: "cha" },
+                            { name: "Intimidation", bonus: -1, stat: "cha" },
+                            { name: "Performance", bonus: -1, stat: "cha" },
+                            { name: "Persuasion", bonus: -1, stat: "cha" }
+                        ],
+                        abilities: [
+                            { name: "Favored Enemy", desc: "Beasts, monstrosities" },
+                            { name: "Natural Explorer", desc: "Forest terrain" },
+                            { name: "Hunter's Mark", desc: "+1d6 damage, concentration" },
+                            { name: "Extra Attack", desc: "2 attacks per action" }
+                        ],
+                        combat: [
+                            { name: "Initiative", desc: "+4" },
+                            { name: "Armor Class", desc: "16 (leather + shield)" },
+                            { name: "Speed", desc: "30 ft." },
+                            { name: "Hit Dice", desc: "5d10" }
+                        ],
+                        other: [
+                            { name: "Languages", desc: "Common, Elvish, Sylvan" },
+                            { name: "Proficiencies", desc: "Light/medium armor, shields, martial weapons" }
+                        ]
+                    }
+                }
+            };
+
+            const DEFAULT_DATA = JSON.parse(JSON.stringify(CLASS_PRESETS.fighter.data));
+            const DEFAULT_THEME = 'midnight';
+
+            let characterData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            let currentTheme = DEFAULT_THEME;
+
+            const charNameEl = document.getElementById('charName');
+            const charClassEl = document.getElementById('charClass');
+            const statsGrid = document.getElementById('statsGrid');
+            const hpCurrentEl = document.getElementById('hpCurrent');
+            const hpMaxEl = document.getElementById('hpMax');
+            const hpFill = document.getElementById('hpFill');
+            const skillsList = document.getElementById('skillsList');
+            const abilitiesList = document.getElementById('abilitiesList');
+            const combatList = document.getElementById('combatList');
+            const otherList = document.getElementById('otherList');
+            const resetAllBtn = document.getElementById('resetAllBtn');
+            const resetHpBtn = document.getElementById('resetHpBtn');
+            const clearSavedBtn = document.getElementById('clearSavedBtn');
+            const exportBtn = document.getElementById('exportBtn');
+            const importBtn = document.getElementById('importBtn');
+            const importFile = document.getElementById('importFile');
+            const saveIndicator = document.getElementById('saveIndicator');
+            const classSelectorBar = document.getElementById('classSelectorBar');
+            const palettePicker = document.getElementById('palettePicker');
+
+            // ---------- THEME ----------
+            function applyTheme(themeName) {
+                const theme = THEMES[themeName] || THEMES[DEFAULT_THEME];
+                const root = document.documentElement;
+                Object.entries(theme.vars).forEach(([key, val]) => {
+                    root.style.setProperty(key, val);
+                });
+                currentTheme = themeName;
+                try { localStorage.setItem(THEME_KEY, themeName); } catch (e) {}
+                updateSwatchActive();
+            }
+
+            function buildPalettePicker() {
+                palettePicker.innerHTML = '';
+                Object.entries(THEMES).forEach(([key, theme]) => {
+                    const sw = document.createElement('div');
+                    sw.className = 'palette-swatch';
+                    sw.style.background = theme.swatch;
+                    sw.title = theme.label;
+                    sw.dataset.theme = key;
+                    sw.addEventListener('click', () => applyTheme(key));
+                    palettePicker.appendChild(sw);
+                });
+                updateSwatchActive();
+            }
+
+            function updateSwatchActive() {
+                document.querySelectorAll('.palette-swatch').forEach(sw => {
+                    sw.classList.toggle('active', sw.dataset.theme === currentTheme);
+                });
+            }
+
+            // ---------- CLASS SELECTOR ----------
+            function buildClassSelector() {
+                // Clear existing pills but keep the label
+                const label = classSelectorBar.querySelector('.class-selector-label');
+                classSelectorBar.innerHTML = '';
+                if (label) classSelectorBar.appendChild(label);
+
+                Object.entries(CLASS_PRESETS).forEach(([key, preset]) => {
+                    const pill = document.createElement('button');
+                    pill.className = 'class-pill';
+                    pill.dataset.classKey = key;
+                    pill.innerHTML = `<span class="emoji">${preset.emoji}</span> ${preset.label}`;
+                    pill.addEventListener('click', () => loadClassPreset(key));
+                    classSelectorBar.appendChild(pill);
+                });
+                updateClassPillActive();
+            }
+
+            function updateClassPillActive() {
+                const currentClass = characterData.class || '';
+                document.querySelectorAll('.class-pill').forEach(pill => {
+                    const key = pill.dataset.classKey;
+                    const presetLabel = CLASS_PRESETS[key]?.label || '';
+                    pill.classList.toggle('active', currentClass.toLowerCase().includes(presetLabel.toLowerCase()));
+                });
+            }
+
+            function loadClassPreset(key) {
+                const preset = CLASS_PRESETS[key];
+                if (!preset) return;
+                if (!confirm(`Load the ${preset.label} preset? This will overwrite your current character.`)) return;
+                characterData = JSON.parse(JSON.stringify(preset.data));
+                renderSheet();
+                saveToLocalStorage();
+                updateClassPillActive();
+            }
+
+            // ---------- PERSISTENCE ----------
+            function saveToLocalStorage() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(characterData));
+                    showSaved();
+                } catch (e) {
+                    console.warn('Could not save to localStorage', e);
+                }
+            }
+
+            function loadFromLocalStorage() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : null;
+                } catch (e) { return null; }
+            }
+
+            function clearLocalStorage() {
+                try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            }
+
+            let savedTimer = null;
+            function showSaved() {
+                saveIndicator.textContent = '✓ Saved locally';
+                saveIndicator.classList.add('saved');
+                if (savedTimer) clearTimeout(savedTimer);
+                savedTimer = setTimeout(() => {
+                    saveIndicator.textContent = '';
+                    saveIndicator.classList.remove('saved');
+                }, 2000);
+            }
+
+            // ---------- MODIFIERS ----------
+            function getModifier(score) { return Math.floor((score - 10) / 2); }
+
+            // ---------- RENDER ----------
+            function renderSheet() {
+                renderIdentity();
+                renderStats();
+                renderHP();
+                renderSkills();
+                renderAbilities();
+                renderCombat();
+                renderOther();
+                updateClassPillActive();
+            }
+
+            function renderIdentity() {
+                charNameEl.textContent = characterData.name;
+                charClassEl.textContent = characterData.class;
+            }
+
+            function renderStats() {
+                const stats = characterData.stats;
+                const statKeys = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+                const statLabels = { str: 'STR', dex: 'DEX', con: 'CON', int: 'INT', wis: 'WIS', cha: 'CHA' };
+                let html = '';
+                for (let key of statKeys) {
+                    const val = stats[key];
+                    const mod = getModifier(val);
+                    const modStr = (mod >= 0 ? '+' : '') + mod;
+                    html += `
+                        <div class="stat-item">
+                            <div class="stat-label">${statLabels[key]}</div>
+                            <span class="stat-value" data-stat="${key}" title="Click to edit">${val}</span>
+                            <span class="stat-mod" data-statmod="${key}" title="Click to edit modifier">${modStr}</span>
+                        </div>`;
+                }
+                statsGrid.innerHTML = html;
+
+                document.querySelectorAll('.stat-value').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const statKey = el.dataset.stat;
+                        const newVal = prompt(`Enter new ${statKey.toUpperCase()} score (1-30):`, characterData.stats[statKey]);
+                        if (newVal === null) return;
+                        const parsed = parseInt(newVal, 10);
+                        if (!isNaN(parsed) && parsed >= 1 && parsed <= 30) {
+                            characterData.stats[statKey] = parsed;
+                            renderStats();
+                            saveToLocalStorage();
+                        } else {
+                            alert('Please enter a valid number between 1 and 30.');
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.stat-mod').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const statKey = el.dataset.statmod;
+                        const currentMod = getModifier(characterData.stats[statKey]);
+                        const newMod = prompt(`Enter new modifier for ${statKey.toUpperCase()} (current ${currentMod}):`, currentMod);
+                        if (newMod === null) return;
+                        const parsedMod = parseInt(newMod, 10);
+                        if (!isNaN(parsedMod)) {
+                            let newScore = 10 + 2 * parsedMod;
+                            newScore = Math.max(1, Math.min(30, newScore));
+                            characterData.stats[statKey] = newScore;
+                            renderStats();
+                            saveToLocalStorage();
+                        } else {
+                            alert('Please enter a valid number.');
+                        }
+                    });
+                });
+            }
+
+            function renderHP() {
+                const { current, max } = characterData.hp;
+                hpCurrentEl.textContent = current;
+                hpMaxEl.textContent = max;
+                const pct = max > 0 ? Math.min(100, Math.max(0, (current / max) * 100)) : 0;
+                hpFill.style.width = pct + '%';
+
+                hpCurrentEl.onclick = () => {
+                    const newCurrent = prompt('Enter current hit points:', characterData.hp.current);
+                    if (newCurrent === null) return;
+                    const parsed = parseInt(newCurrent, 10);
+                    if (!isNaN(parsed) && parsed >= 0 && parsed <= characterData.hp.max) {
+                        characterData.hp.current = parsed;
+                        renderHP();
+                        saveToLocalStorage();
+                    } else {
+                        alert(`HP must be between 0 and ${characterData.hp.max}.`);
+                    }
+                };
+
+                hpMaxEl.onclick = () => {
+                    const newMax = prompt('Enter maximum hit points:', characterData.hp.max);
+                    if (newMax === null) return;
+                    const parsed = parseInt(newMax, 10);
+                    if (!isNaN(parsed) && parsed > 0) {
+                        characterData.hp.max = parsed;
+                        if (characterData.hp.current > parsed) characterData.hp.current = parsed;
+                        renderHP();
+                        saveToLocalStorage();
+                    } else {
+                        alert('Max HP must be a positive number.');
+                    }
+                };
+            }
+
+            function renderSkills() {
+                let html = '';
+                characterData.skills.forEach((skill, idx) => {
+                    html += `
+                        <div class="skill-row">
+                            <span class="skill-name" data-skillidx="${idx}" title="Click to edit name">${skill.name}</span>
+                            <span class="skill-bonus" data-skillidx="${idx}" title="Click to edit bonus">${skill.bonus >= 0 ? '+' : ''}${skill.bonus}</span>
+                        </div>`;
+                });
+                skillsList.innerHTML = html;
+
+                document.querySelectorAll('.skill-name').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(el.dataset.skillidx, 10);
+                        const newName = prompt('Edit skill name:', characterData.skills[idx].name);
+                        if (newName !== null && newName.trim() !== '') {
+                            characterData.skills[idx].name = newName.trim();
+                            renderSkills();
+                            saveToLocalStorage();
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.skill-bonus').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(el.dataset.skillidx, 10);
+                        const newBonus = prompt('Edit skill bonus (e.g., 5 or -2):', characterData.skills[idx].bonus);
+                        if (newBonus === null) return;
+                        const parsed = parseInt(newBonus, 10);
+                        if (!isNaN(parsed)) {
+                            characterData.skills[idx].bonus = parsed;
+                            renderSkills();
+                            saveToLocalStorage();
+                        } else {
+                            alert('Please enter a valid number.');
+                        }
+                    });
+                });
+            }
+
+            function renderAbilities() {
+                let html = '';
+                characterData.abilities.forEach((ab, idx) => {
+                    html += `
+                        <div class="ability-item">
+                            <span class="ability-name" data-abilityidx="${idx}" title="Click to edit name">${ab.name}</span>
+                            <span class="ability-desc" data-abilityidx="${idx}" title="Click to edit description">${ab.desc}</span>
+                        </div>`;
+                });
+                abilitiesList.innerHTML = html;
+
+                document.querySelectorAll('.ability-name').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(el.dataset.abilityidx, 10);
+                        const newName = prompt('Edit ability name:', characterData.abilities[idx].name);
+                        if (newName !== null && newName.trim() !== '') {
+                            characterData.abilities[idx].name = newName.trim();
+                            renderAbilities();
+                            saveToLocalStorage();
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.ability-desc').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(el.dataset.abilityidx, 10);
+                        const newDesc = prompt('Edit ability description:', characterData.abilities[idx].desc);
+                        if (newDesc !== null) {
+                            characterData.abilities[idx].desc = newDesc;
+                            renderAbilities();
+                            saveToLocalStorage();
+                        }
+                    });
+                });
+            }
+
+            function renderCombat() {
+                let html = '';
+                characterData.combat.forEach((item, idx) => {
+                    html += `
+                        <div class="ability-item">
+                            <span class="ability-name" data-combatidx="${idx}" title="Click to edit name">${item.name}</span>
+                            <span class="ability-desc" data-combatidx="${idx}" title="Click to edit description">${item.desc}</span>
+                        </div>`;
+                });
+                combatList.innerHTML = html;
+
+                document.querySelectorAll('.ability-name[data-combatidx]').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(el.dataset.combatidx, 10);
+                        const newName = prompt('Edit combat field name:', characterData.combat[idx].name);
+                        if (newName !== null && newName.trim() !== '') {
+                            characterData.combat[idx].name = newName.trim();
+                            renderCombat();
+                            saveToLocalStorage();
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.ability-desc[data-combatidx]').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(el.dataset.combatidx, 10);
+                        const newDesc = prompt('Edit combat description:', characterData.combat[idx].desc);
+                        if (newDesc !== null) {
+                            characterData.combat[idx].desc = newDesc;
+                            renderCombat();
+                            saveToLocalStorage();
+                        }
+                    });
+                });
+            }
+
+            function renderOther() {
+                let html = '';
+                characterData.other.forEach((item, idx) => {
+                    html += `
+                        <div class="ability-item">
+                            <span class="ability-name" data-otheridx="${idx}" title="Click to edit name">${item.name}</span>
+                            <span class="ability-desc" data-otheridx="${idx}" title="Click to edit description">${item.desc}</span>
+                        </div>`;
+                });
+                otherList.innerHTML = html;
+
+                document.querySelectorAll('.ability-name[data-otheridx]').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(el.dataset.otheridx, 10);
+                        const newName = prompt('Edit other field name:', characterData.other[idx].name);
+                        if (newName !== null && newName.trim() !== '') {
+                            characterData.other[idx].name = newName.trim();
+                            renderOther();
+                            saveToLocalStorage();
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.ability-desc[data-otheridx]').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(el.dataset.otheridx, 10);
+                        const newDesc = prompt('Edit other description:', characterData.other[idx].desc);
+                        if (newDesc !== null) {
+                            characterData.other[idx].desc = newDesc;
+                            renderOther();
+                            saveToLocalStorage();
+                        }
+                    });
+                });
+            }
+
+            charNameEl.addEventListener('click', () => {
+                const newName = prompt('Enter character name:', characterData.name);
+                if (newName !== null && newName.trim() !== '') {
+                    characterData.name = newName.trim();
+                    renderIdentity();
+                    saveToLocalStorage();
+                }
+            });
+
+            charClassEl.addEventListener('click', () => {
+                const newClass = prompt('Enter class:', characterData.class);
+                if (newClass !== null && newClass.trim() !== '') {
+                    characterData.class = newClass.trim();
+                    renderIdentity();
+                    saveToLocalStorage();
+                    updateClassPillActive();
+                }
+            });
+
+            resetHpBtn.addEventListener('click', () => {
+                characterData.hp.current = characterData.hp.max;
+                renderHP();
+                saveToLocalStorage();
+            });
+
+            exportBtn.addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(characterData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'properties.json';
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            importBtn.addEventListener('click', () => importFile.click());
+
+            importFile.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        characterData = {
+                            name: parsed.name || DEFAULT_DATA.name,
+                            class: parsed.class || DEFAULT_DATA.class,
+                            stats: { ...DEFAULT_DATA.stats, ...(parsed.stats || {}) },
+                            hp: { ...DEFAULT_DATA.hp, ...(parsed.hp || {}) },
+                            skills: parsed.skills || DEFAULT_DATA.skills,
+                            abilities: parsed.abilities || DEFAULT_DATA.abilities,
+                            combat: parsed.combat || DEFAULT_DATA.combat,
+                            other: parsed.other || DEFAULT_DATA.other
+                        };
+                        renderSheet();
+                        saveToLocalStorage();
+                        alert('Character imported successfully.');
+                    } catch (err) {
+                        alert('Could not parse JSON file. Please check the format.');
+                    }
+                    importFile.value = '';
+                };
+                reader.readAsText(file);
+            });
+
+            clearSavedBtn.addEventListener('click', () => {
+                if (!confirm('Clear saved data and reload from properties.json?')) return;
+                clearLocalStorage();
+                loadProperties();
+            });
+
+            resetAllBtn.addEventListener('click', () => {
+                if (!confirm('Reset all character data to defaults? This will also clear saved data.')) return;
+                characterData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                clearLocalStorage();
+                renderSheet();
+            });
+
+            // ---------- LOAD PROPERTIES.JSON ----------
+            async function loadProperties() {
+                try {
+                    const response = await fetch('properties.json');
+                    if (!response.ok) throw new Error('Failed to load properties.json');
+                    const jsonData = await response.json();
+                    characterData = {
+                        name: jsonData.name || DEFAULT_DATA.name,
+                        class: jsonData.class || DEFAULT_DATA.class,
+                        stats: { ...DEFAULT_DATA.stats, ...(jsonData.stats || {}) },
+                        hp: { ...DEFAULT_DATA.hp, ...(jsonData.hp || {}) },
+                        skills: jsonData.skills || DEFAULT_DATA.skills,
+                        abilities: jsonData.abilities || DEFAULT_DATA.abilities,
+                        combat: jsonData.combat || DEFAULT_DATA.combat,
+                        other: jsonData.other || DEFAULT_DATA.other
+                    };
+                    renderSheet();
+                } catch (error) {
+                    console.warn('Could not load properties.json, using defaults.', error);
+                    renderSheet();
+                }
+            }
+
+            // ---------- INIT ----------
+            buildPalettePicker();
+            buildClassSelector();
+
+            const savedTheme = (() => {
+                try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+            })();
+            applyTheme(savedTheme && THEMES[savedTheme] ? savedTheme : DEFAULT_THEME);
+
+            const saved = loadFromLocalStorage();
+            if (saved) {
+                characterData = {
+                    name: saved.name || DEFAULT_DATA.name,
+                    class: saved.class || DEFAULT_DATA.class,
+                    stats: { ...DEFAULT_DATA.stats, ...(saved.stats || {}) },
+                    hp: { ...DEFAULT_DATA.hp, ...(saved.hp || {}) },
+                    skills: saved.skills || DEFAULT_DATA.skills,
+                    abilities: saved.abilities || DEFAULT_DATA.abilities,
+                    combat: saved.combat || DEFAULT_DATA.combat,
+                    other: saved.other || DEFAULT_DATA.other
+                };
+                renderSheet();
+                saveIndicator.textContent = '✓ Loaded from local save';
+                saveIndicator.classList.add('saved');
+                setTimeout(() => {
+                    saveIndicator.textContent = '';
+                    saveIndicator.classList.remove('saved');
+                }, 2500);
+            } else {
+                renderSheet();
+                loadProperties();
+            }
+        })();
+    </script>
+</body>
+</html>
