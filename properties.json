@@ -1,0 +1,52 @@
+{
+  "name": "Aric Stormwind",
+  "class": "Paladin / Warlock",
+  "stats": {
+    "str": 18,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 14,
+    "cha": 20
+  },
+  "hp": {
+    "current": 68,
+    "max": 84
+  },
+  "skills": [
+    { "name": "Athletics", "bonus": 8, "stat": "str" },
+    { "name": "Acrobatics", "bonus": 1, "stat": "dex" },
+    { "name": "Sleight of Hand", "bonus": 1, "stat": "dex" },
+    { "name": "Stealth", "bonus": 1, "stat": "dex" },
+    { "name": "Arcana", "bonus": 4, "stat": "int" },
+    { "name": "History", "bonus": 4, "stat": "int" },
+    { "name": "Investigation", "bonus": 4, "stat": "int" },
+    { "name": "Nature", "bonus": 4, "stat": "int" },
+    { "name": "Religion", "bonus": 8, "stat": "int" },
+    { "name": "Animal Handling", "bonus": 2, "stat": "wis" },
+    { "name": "Insight", "bonus": 6, "stat": "wis" },
+    { "name": "Medicine", "bonus": 2, "stat": "wis" },
+    { "name": "Perception", "bonus": 6, "stat": "wis" },
+    { "name": "Survival", "bonus": 2, "stat": "wis" },
+    { "name": "Deception", "bonus": 9, "stat": "cha" },
+    { "name": "Intimidation", "bonus": 9, "stat": "cha" },
+    { "name": "Performance", "bonus": 9, "stat": "cha" },
+    { "name": "Persuasion", "bonus": 9, "stat": "cha" }
+  ],
+  "abilities": [
+    { "name": "Divine Smite", "desc": "2d8 radiant" },
+    { "name": "Eldritch Blast", "desc": "1d10 force, 2 beams" },
+    { "name": "Lay on Hands", "desc": "heal 25 HP" },
+    { "name": "Hexblade's Curse", "desc": "1/short rest" }
+  ],
+  "combat": [
+    { "name": "Initiative", "desc": "+1" },
+    { "name": "Armor Class", "desc": "18 (plate)" },
+    { "name": "Speed", "desc": "30 ft." },
+    { "name": "Hit Dice", "desc": "6d10" }
+  ],
+  "other": [
+    { "name": "Languages", "desc": "Common, Celestial, Infernal" },
+    { "name": "Proficiencies", "desc": "Martial weapons, all armor" }
+  ]
+}
